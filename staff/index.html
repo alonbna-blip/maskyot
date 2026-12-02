@@ -75,6 +75,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .err{color:var(--bad);font-weight:700;min-height:1.5em}
 .solo{max-width:440px;margin:18px auto;padding:0 12px}
 .solo .phone{border:0;border-radius:24px;box-shadow:0 6px 24px rgba(15,40,70,.1)}
+.infbtn{border:2px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;font:inherit;font-weight:800;color:var(--sky);cursor:pointer;min-height:36px}
+.infrow td{text-align:start;white-space:normal;background:#F4F9FC}
+.infchip{display:inline-block;margin:3px;padding:4px 10px;border-radius:99px;background:#E6F3F8;color:var(--sky);font-weight:700;font-size:13px}
+.types label.inf{border-style:dashed}
 .adm{padding:0 max(5vw,16px) 40px}
 .busy{opacity:.6;pointer-events:none}
 </style>
@@ -118,6 +122,9 @@ const stateOf = t => now > full(TALKS[t][3]) ? 'late' : now < full(TALKS[t][2]) 
 const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch(_) { return ''; } }, set: (k,v) => { try { localStorage.setItem(k,v); } catch(_) {} } };
 let pin = store.get('staffPin'), me = store.get('staffMe'), view = 'home', kid = '', absent = {}, S = {kids:[],staff:[],talks:[],att:[]}, msg = '';
 const doneOf = (k,t) => S.talks.find(x => x.k === k && x.t === TALKS[t][1]);
+const INF = 'שיחה לא פורמלית';
+const infOf = k => S.talks.filter(x => x.k === k && x.t === INF).sort((a,b) => a.d < b.d ? 1 : -1);
+let openKid = '';
 const api = async (body) => {
   const r = body ? await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({...body, pin})}) : await fetch(API + '?pin=' + encodeURIComponent(pin));
   return r.json();
@@ -148,10 +155,10 @@ const render = () => {
     sc.innerHTML = S.kids.length ? `<p class="lbl">ערב ${heb(now)} · כולם מסומנים כנוכחים</p><p class="hint" style="margin-top:0">לחצו רק על מי שחסר.</p><ul class="list">${S.kids.map((k,i) => `<li class="${absent[k]!==undefined?'absent':''}"><b>${esc(k)}</b><select class="reason" data-r="${i}" aria-label="סיבה"><option>בבית</option><option>מחלה</option><option>באישור</option><option>לא ידוע</option></select><button type="button" class="st ${absent[k]!==undefined?'out':'in'}" data-t="${i}">${absent[k]!==undefined?'חסר':'נמצא ✓'}</button></li>`).join('')}</ul><button type="button" class="send" id="sendAtt">שליחת הדוח</button>` : '<p class="hint">רשימת החניכים עוד ריקה. אלון ימלא אותה בגיליון.</p>';
     sc.querySelectorAll('.reason').forEach(s => { const k = S.kids[+s.dataset.r]; if (absent[k]) s.value = absent[k]; });
   } else if (view === 'talk') {
-    if (!kid) { sc.innerHTML = `<p class="lbl">1. עם מי הייתה השיחה?</p><div class="kids">${S.kids.map((k,i) => { const n = TALKS.filter((_,t) => doneOf(k,t)).length, late = TALKS.some((_,t) => stateOf(t)==='late' && !doneOf(k,t)); return `<button type="button" class="kidbtn" data-kid="${i}"><b>${esc(k)}</b><small>${n}/${TALKS.length} שיחות${late?' · <span style="color:#B5651D;font-weight:700">⏰ באיחור</span>':''}</small><span class="dots" aria-hidden="true">${TALKS.map((_,t) => `<i class="${doneOf(k,t)?'on':''}"></i>`).join('')}</span></button>`; }).join('')}</div>`; }
+    if (!kid) { sc.innerHTML = `<p class="lbl">1. עם מי הייתה השיחה?</p><div class="kids">${S.kids.map((k,i) => { const n = TALKS.filter((_,t) => doneOf(k,t)).length, late = TALKS.some((_,t) => stateOf(t)==='late' && !doneOf(k,t)); return `<button type="button" class="kidbtn" data-kid="${i}"><b>${esc(k)}</b><small>${n}/${TALKS.length} שיחות${infOf(k).length?` · ${infOf(k).length} לא פורמליות`:''}${late?' · <span style="color:#B5651D;font-weight:700">⏰ באיחור</span>':''}</small><span class="dots" aria-hidden="true">${TALKS.map((_,t) => `<i class="${doneOf(k,t)?'on':''}"></i>`).join('')}</span></button>`; }).join('')}</div>`; }
     else { const first = TALKS.findIndex((_,t) => !doneOf(kid,t));
-      sc.innerHTML = `<p class="lbl">${esc(kid)} · <button type="button" class="linkbtn" data-kid="-1">החלפת חניך</button></p><p class="lbl">2. איזו שיחה עשית?</p><div class="types">${TALKS.map(([,n,a,b],i) => { const d = doneOf(kid,i); const st = stateOf(i); return d ? `<label class="dis"><input type="radio" name="tt" disabled>${esc(n)}<small>✓ בוצעה ${heb(d.d)} · ${esc(d.s)}</small></label>` : `<label class="lt"><input type="radio" name="tt" value="${i}" ${i===first?'checked':''}>${esc(n)}<small class="${st}">${st==='late' ? `⏰ באיחור (היה עד סוף ${mon(b)}), עוד אפשר להשלים` : st==='open' ? `פתוח עכשיו · עד סוף ${mon(b)}` : `בין ${mon(a)} ל${mon(b)}`}</small></label>`; }).join('')}</div>
-      ${first < 0 ? '<p class="hint">כל השיחות עם החניך הזה כבר בוצעו 🎉</p>' : `<p class="lbl">3. מתי?</p><input type="date" id="td" value="${now}" max="${now}"><button type="button" class="send" id="sendTalk">דיווח: השיחה בוצעה</button>`}`; }
+      sc.innerHTML = `<p class="lbl">${esc(kid)} · <button type="button" class="linkbtn" data-kid="-1">החלפת חניך</button></p><p class="lbl">2. איזו שיחה עשית?</p><div class="types">${TALKS.map(([,n,a,b],i) => { const d = doneOf(kid,i); const st = stateOf(i); return d ? `<label class="dis"><input type="radio" name="tt" disabled>${esc(n)}<small>✓ בוצעה ${heb(d.d)} · ${esc(d.s)}</small></label>` : `<label class="lt"><input type="radio" name="tt" value="${i}" ${i===first?'checked':''}>${esc(n)}<small class="${st}">${st==='late' ? `⏰ באיחור (היה עד סוף ${mon(b)}), עוד אפשר להשלים` : st==='open' ? `פתוח עכשיו · עד סוף ${mon(b)}` : `בין ${mon(a)} ל${mon(b)}`}</small></label>`; }).join('')}<label class="lt inf"><input type="radio" name="tt" value="inf" ${first<0?'checked':''}>💬 ${INF}<small class="open">אפשר כמה שרוצים · עד עכשיו ${infOf(kid).length}${infOf(kid)[0]?` · אחרונה ${heb(infOf(kid)[0].d)}`:''}</small></label></div>
+      <p class="lbl">3. מתי?</p><input type="date" id="td" value="${now}" max="${now}"><button type="button" class="send" id="sendTalk">דיווח: השיחה בוצעה</button>`; }
   } else {
     sc.innerHTML = `<div class="done"><span aria-hidden="true">✅</span><b>נשמר, תודה ${esc(me)}!</b><p class="hint">${esc(msg)}</p><button type="button" class="send" data-go="home">דיווח נוסף</button></div>`;
   }
@@ -159,7 +166,7 @@ const render = () => {
 };
 const renderOwner = () => {
   let ok = 0, late = 0;
-  $('talkTable').innerHTML = `<thead><tr><th>חניך</th>${TALKS.map(([s,,a,b]) => `<th>${esc(s)}<br><small>${mon(a)}–${mon(b)}</small></th>`).join('')}</tr></thead><tbody>${S.kids.map(k => `<tr><td>${esc(k)}</td>${TALKS.map((_,ti) => { const d = doneOf(k,ti); if (d) { ok++; return `<td><span class="ok">✓</span> ${heb(d.d)} · ${esc(d.s)}</td>`; } const st = stateOf(ti); if (st==='open') return `<td class="opn">פתוח</td>`; if (st==='late') { late++; return `<td><span class="late">⏰ באיחור</span></td>`; } return `<td class="wait">·</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  $('talkTable').innerHTML = `<thead><tr><th>חניך</th>${TALKS.map(([s,,a,b]) => `<th>${esc(s)}<br><small>${mon(a)}–${mon(b)}</small></th>`).join('')}<th>לא פורמליות<br><small>כל השנה</small></th></tr></thead><tbody>${S.kids.map(k => `<tr><td>${esc(k)}</td>${TALKS.map((_,ti) => { const d = doneOf(k,ti); if (d) { ok++; return `<td><span class="ok">✓</span> ${heb(d.d)} · ${esc(d.s)}</td>`; } const st = stateOf(ti); if (st==='open') return `<td class="opn">פתוח</td>`; if (st==='late') { late++; return `<td><span class="late">⏰ באיחור</span></td>`; } return `<td class="wait">·</td>`; }).join('')}<td><button type="button" class="infbtn" data-open="${esc(k)}" aria-expanded="${openKid===k}">${infOf(k).length} ${openKid===k?'▲':'▼'}</button></td></tr>${openKid===k ? `<tr class="infrow"><td colspan="${TALKS.length+2}">${infOf(k).length ? infOf(k).map(x => `<span class="infchip">${heb(x.d)} · ${esc(x.s)}</span>`).join('') : '<span class="hint">עוד אין שיחות לא פורמליות עם החניך הזה.</span>'}</td></tr>` : ''}`).join('')}</tbody>`;
   const by = S.staff.map(s => [s, S.talks.filter(x => x.s===s).length]).sort((a,b) => b[1]-a[1]);
   $('talkKpis').innerHTML = `<div class="kpi"><b>${ok}</b><span>שיחות שדווחו</span></div><div class="kpi"><b style="color:var(--bad)">${late}</b><span>באיחור</span></div><div class="kpi"><b>${by.length && by[0][1] ? esc(by[0][0]) : '–'}</b><span>הכי הרבה דיווחים</span></div>`;
   const days = [...new Set((S.att||[]).map(a => a.d))].sort();
@@ -173,9 +180,10 @@ $('screen').addEventListener('click', e => {
   if (b.dataset.go) { view = b.dataset.go; absent = {}; kid = ''; render(); return; }
   if (b.dataset.t !== undefined) { const k = S.kids[+b.dataset.t]; if (absent[k] !== undefined) delete absent[k]; else absent[k] = 'בבית'; render(); return; }
   if (b.id === 'sendAtt') { send({type:'att', me, date: now, list: S.kids.map(k => ({k, in: absent[k] === undefined, why: absent[k] || ''}))}, `דוח נוכחות · ${Object.keys(absent).length} חסרים`); return; }
-  if (b.id === 'sendTalk') { const t = +document.querySelector('input[name=tt]:checked').value; send({type:'talk', me, kid, talk: TALKS[t][1], date: $('td').value || now}, `${TALKS[t][1]} · ${kid}`); kid = ''; return; }
+  if (b.id === 'sendTalk') { const v = document.querySelector('input[name=tt]:checked').value, name = v === 'inf' ? INF : TALKS[+v][1]; send({type:'talk', me, kid, talk: name, date: $('td').value || now}, `${name} · ${kid}`); kid = ''; return; }
 });
 $('screen').addEventListener('change', e => { if (e.target.dataset.r !== undefined) absent[S.kids[+e.target.dataset.r]] = e.target.value; });
+$('talkTable').addEventListener('click', e => { const b = e.target.closest('.infbtn'); if (!b) return; openKid = openKid === b.dataset.open ? '' : b.dataset.open; renderOwner(); });
 $('homeBtn').addEventListener('click', () => { view = 'home'; kid = ''; render(); });
 $('pinGo').addEventListener('click', () => { pin = $('pin').value.trim(); load(); });
 $('pin').addEventListener('keydown', e => { if (e.key === 'Enter') { pin = $('pin').value.trim(); load(); } });
