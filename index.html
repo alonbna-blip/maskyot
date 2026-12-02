@@ -159,6 +159,9 @@ nav a:hover{color:var(--sky)}
 .legend li{display:flex;align-items:center;gap:7px}
 .legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
 .week{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;padding-bottom:8px;margin-bottom:8px}
+.week{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){.week{grid-template-columns:repeat(5,78%);scroll-snap-type:x mandatory;padding-inline:2px}.week .wday{scroll-snap-align:center}}
+html{overflow-x:hidden}details,details>*{min-width:0;max-width:100%}#faqList{min-width:0;max-width:100%;overflow:hidden}
 details .wday{background:var(--bg);border:1px solid var(--line)}
 .wday{background:var(--bg);border-radius:18px;padding:14px}
 .wday h4{margin:0 0 10px;font-size:19px;color:var(--head);text-align:center}
