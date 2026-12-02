@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מכינת משכיות | מכינה קדם-צבאית לחיים בבקעת הירדן</title>
+<meta name="description" content="מכינת משכיות – מכינה קדם-צבאית לחיים בבקעת הירדן. מסגרת קטנה, מכילה ותומכת: בית מדרש, עשייה, שטח והכנה לשירות משמעותי. ימים פתוחים והרשמה למחזור הקרוב.">
+<meta property="og:title" content="מכינת משכיות – מכינה קדם-צבאית לחיים">
+<meta property="og:description" content="מסגרת קטנה, מכילה ותומכת בבקעת הירדן: בית מדרש, עשייה, שטח והכנה לשירות משמעותי.">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:locale" content="he_IL">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, inviting – a desert dawn, not a brochure
+   IDEA: the climb at sunrise over the Jordan Valley – "מכינה שלא מפחדת מדרך ארוכה"
+   PICTURE: full-bleed real photo of the group at dusk above the valley, with a trail line motif
+   COLOUR and TYPE: navy #122B52 dominant, sky #4FB3D9 support, light #E6F3FA fields, sand accent; Heebo
+   LAYOUT: sticky header, hero, how-it-works, day, life, voices, gallery, team, news, FAQ, register, footer */
+:root{color-scheme:light dark;
+--navy:#122B52;--sky:#4FB3D9;--ice:#E6F3FA;--sand:#E9A84C;
+--bg:light-dark(#ffffff,#0c1a33);--ink:light-dark(#14223b,#eaf2fb);--muted:light-dark(#46566e,#b6c6da);
+--card:light-dark(#E6F3FA,#152a4d);--line:light-dark(#cfe3f0,#25406b);--head:light-dark(#122B52,#eaf2fb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;z-index:50}
+.skip:focus{top:12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{color:var(--head);line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+.lead{font-size:19px;color:var(--muted);max-width:62ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;border:2px solid transparent}
+.btn.main{background:var(--sand);color:#14223b}
+.btn.main:hover{background:#f3bb67}
+.btn.ghost{border-color:currentColor}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+.bar img{height:52px;width:auto;background:#fff;border-radius:10px;padding:3px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;padding:10px 2px;display:inline-block;white-space:nowrap}
+nav a:hover{color:var(--sky)}
+.bar .btn{margin-inline-start:auto;min-height:44px;padding:8px 20px;font-size:16px}
+.menu{display:none;margin-inline-start:auto;min-height:44px;min-width:44px;border-radius:10px;border:2px solid var(--line);background:none;color:inherit;font:inherit;font-weight:700}
+@media(max-width:1180px){.menu{display:block}nav{display:none;width:100%}nav.open{display:block}.bar{flex-wrap:wrap}.bar .btn{display:none}nav ul{flex-direction:column}}
+/* hero */
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;background:#0c1a33}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,44,.92) 8%,rgba(10,22,44,.35) 55%,rgba(10,22,44,.1))}
+.hero .in{position:relative;z-index:1;padding:clamp(28px,5vw,72px) max(5vw,16px);max-width:1240px;margin:0 auto;width:100%;}
+.hvid{margin:0;width:clamp(220px,22vw,300px)}
+.hvid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.5);border:3px solid rgba(255,255,255,.85);display:block}
+.hvid figcaption{margin-top:10px;font-size:15px;font-weight:700;color:#fff;text-align:center}
+@media(max-width:800px){.hero .in{grid-template-columns:minmax(0,1fr)}.hvid{width:min(260px,70%);margin-inline:auto}}
+.hero h1{color:#fff;font-size:clamp(40px,7vw,76px);font-weight:800;margin-bottom:.15em}
+.hero p{font-size:clamp(18px,2.2vw,23px);max-width:40ch;margin:0 0 26px;color:#e8f3fb}
+.hero .kicker{font-weight:700;color:var(--sky);margin-bottom:10px;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.3)}
+.facts div{font-size:15px;color:#d6e8f6}.facts b{display:block;font-size:30px;color:#fff;line-height:1.1}
+/* trail divider */
+.trail{height:46px;background:var(--bg)}
+.trail svg{width:100%;height:100%;display:block}
+/* how */
+.featband{background:var(--navy);color:#fff;padding:clamp(32px,5vw,56px) max(5vw,16px)}
+.feat{display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,36px);max-width:860px;margin:0 auto}
+.feat video{flex:0 0 auto;width:clamp(200px,24vw,280px);aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.ftext{flex:0 1 440px}
+.ftext h2{color:#fff;font-size:clamp(30px,4vw,46px)}
+.ftext .lead{color:#dbe8f5;margin-bottom:22px}
+.ftext .kick{color:var(--sky);font-weight:700;margin:0 0 6px}
+@media(max-width:640px){.feat{flex-direction:column;text-align:center}.ftext{flex:none}}
+.hero .in{text-align:center}
+.hero .kicker{color:#fff;background:rgba(10,22,44,.55);display:inline-block;padding:4px 14px;border-radius:999px}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.hero p{margin-inline:auto}
+.hero .acts,.hero .facts{justify-content:center}
+.zikot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,20px)}
+@media(max-width:560px){.zikot{grid-template-columns:minmax(0,1fr)}}
+.zikot .card{padding:clamp(14px,2.5vw,24px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3,.grid4{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:20px;padding:24px}
+.card p{margin:0;color:var(--muted)}
+.ico{width:52px;height:52px;border-radius:50%;background:var(--navy);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.axes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:22px}
+@media(max-width:600px){.axes{grid-template-columns:minmax(0,1fr)}}
+.axis{border-radius:20px;padding:24px;color:#fff}.axis h3{color:#fff}.axis p{margin:0;color:#e6f0f8}
+.axis.a{background:var(--navy)}.axis.b{background:#1f6f93}
+.suit{margin-top:20px;padding:20px 24px;border-radius:20px;border:2px dashed var(--sky)}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;counter-reset:s;list-style:none;padding:0}
+.stages li{position:relative;padding:44px 14px 0;text-align:center}
+.stages li::before{counter-increment:s;content:counter(s);position:absolute;top:0;inset-inline-start:50%;translate:50% 0;width:34px;height:34px;border-radius:50%;background:var(--sky);color:#0c1a33;font-weight:800;display:grid;place-items:center}
+.stages li::after{content:"";position:absolute;top:17px;inset-inline-start:calc(50% + 22px);width:calc(100% - 44px);border-top:3px dotted var(--sky)}
+.stages li:last-child::after{display:none}
+.stages b{display:block;color:var(--head);font-size:19px}.stages span{color:var(--muted);font-size:15px}
+@media(max-width:600px){.stages{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:20px}.stages li::after{display:none}}
+/* day */
+.day{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:800px){.day{grid-template-columns:minmax(0,1fr)}}
+.daypics{display:grid;gap:18px}
+.dvar{background:var(--bg)}
+.dvarcard{max-width:760px;margin:0 auto;text-align:center;background:#FFFDF6;border:1px solid #E9DFC4;border-radius:24px;padding:clamp(26px,4vw,46px);box-shadow:0 10px 30px rgba(15,40,70,.06);position:relative}
+.dvarcard::before{content:"";position:absolute;inset:10px;border:1px dashed #E2D3A8;border-radius:18px;pointer-events:none}
+.dvarcard .kick{font-weight:700;color:#0F6F8C;margin:0 0 6px;font-size:15px}
+.dvarcard h2{margin:0 0 16px}
+.dvarcard p{font-size:18px;line-height:1.75;margin:0 0 12px}
+.dvarcard .ph{color:#8a7a50}
+.dvid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:16/9;border-radius:16px;margin:4px 0 6px;background:radial-gradient(circle at 50% 40%,#1590B0,#0F2B52 75%);color:#fff;text-decoration:none;transition:transform .2s}
+.dvid:hover{transform:scale(1.01)}.dvid:focus-visible{outline:3px solid #F2A93B;outline-offset:3px}
+.dvid .play{width:78px;height:78px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dvid .play svg{width:38px;height:38px;fill:#0F2B52;margin-inline-start:6px}
+.dvid .vt{font-size:clamp(22px,3vw,30px);font-weight:800}.dvid .vs{font-size:15px;opacity:.85}
+@media(prefers-reduced-motion:reduce){.dvid{transition:none}}
+.dvarcard .by{font-weight:700;color:var(--head);margin-top:16px}
+@media(max-width:800px){.daypics{grid-template-columns:1fr 1fr;gap:10px}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0 0 18px;font-size:15px}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.week{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;padding-bottom:8px;margin-bottom:8px}
+details .wday{background:var(--bg);border:1px solid var(--line)}
+.wday{background:var(--bg);border-radius:18px;padding:14px}
+.wday h4{margin:0 0 10px;font-size:19px;color:var(--head);text-align:center}
+.wday ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.wday li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:baseline;padding:7px 9px;border-radius:10px;font-size:15px;line-height:1.35}
+.wday time{font-weight:700;direction:ltr;text-align:end;font-size:14px;white-space:nowrap}
+.k-base{background:var(--card)} i.k-base{background:var(--card);border:1px solid var(--line)}
+.k-key{background:#E9A84C;color:#14223b;font-weight:700}
+.k-kodesh{background:#122B52;color:#fff}
+.k-klali{background:#4FB3D9;color:#0c1a33}
+.k-sadna{background:#F3D9A8;color:#14223b}
+.k-vol{background:#5E9C6A;color:#fff}
+.faqvis{max-width:720px;margin:6px 0 12px;padding:18px;border-radius:18px;background:linear-gradient(180deg,#EAF6FB,#FFF7E8);text-align:center}
+.faqvis p{margin:6px 0 0;font-weight:700;color:var(--head)}
+.faqvis.go .gobtns{justify-content:center;margin-top:8px}
+.bigemo{display:block;font-size:56px;line-height:1.1}
+.hug{display:block;width:100%;max-width:460px;height:auto;margin:4px auto 0}
+.hug .hf{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@media(prefers-reduced-motion:reduce){.hug .hf{animation:none}}
+.odbanner{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:720px;margin:6px 0 12px;padding:22px 18px;border-radius:18px;background:linear-gradient(135deg,#0F2B52,#1590B0);color:#fff;text-align:center}
+.odbanner .odk{background:#F2A93B;color:#0F2B52;font-weight:800;font-size:14px;padding:3px 12px;border-radius:99px}
+.odbanner strong{font-size:clamp(22px,3vw,30px);line-height:1.2}
+.odbanner span:last-child{opacity:.9}
+.gobtns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.moovit{background:#FF6A00;color:#fff}.btn.wz{background:#33CCFF;color:#0F2B52}
+.morerow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.morerow .more{margin:0}
+.faqimg.flyer{aspect-ratio:auto;object-fit:contain}
+.faqimg{display:block;width:100%;max-width:720px;margin:6px 0 12px;border-radius:16px;aspect-ratio:2/1;object-fit:cover}
+.k-fit{background:#C9563C;color:#fff}
+.stagebar{display:grid;grid-template-columns:2fr 4fr 2fr 3fr;list-style:none;padding:0;margin:0 0 12px;gap:4px;font-size:14px;font-weight:700;color:#fff;text-align:center}
+.stagebar li{padding:6px 4px;border-radius:8px}
+.s1{--st:#0F6F8C}.s2{--st:#1590B0}.s3{--st:#08A6C9}.s4{--st:#203A8C}
+.stagebar li{background:var(--st)}
+.year{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+@media(max-width:800px){.year{grid-template-columns:repeat(3,minmax(0,1fr))}.stagebar{font-size:12px}}
+@media(max-width:560px){.year{grid-template-columns:repeat(2,minmax(0,1fr))}.stagebar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ymon{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.ymon h4{margin:0;padding:8px 10px;background:var(--st,#5B6B73);color:#fff;font-size:16px;display:flex;justify-content:space-between;gap:6px}
+.ymon h4 span{font-size:12px;font-weight:500;opacity:.9}
+.ymon ul{list-style:none;margin:0;padding:8px;display:grid;gap:5px}
+.ymon li{font-size:14px;line-height:1.3;padding:5px 8px;border-radius:8px}
+.y-sp{background:#0F6F8C;color:#fff;font-weight:700}
+.y-ev{border:2px solid #0F6F8C;color:var(--head)}
+.y-hol{background:#FBE38E;color:#6b4a00;border:1px solid #E0B437}
+i.y-sp,i.y-ev,i.y-hol{display:inline-block;width:16px;height:16px;border-radius:4px}
+.pcard{padding:0;overflow:hidden;text-align:center}
+.pcard img{width:100%;height:150px;object-fit:cover}
+.pph{height:150px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0F6F8C,#08A6C9)}
+.pph svg,.pph .ico{transform:scale(1.6)}
+.pcard>div{padding:16px 18px 20px}
+.armyph{display:grid;grid-template-columns:2fr 1.4fr;grid-template-rows:1fr 1fr;gap:10px;height:340px}
+.armyph img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.armyph img:first-child{grid-row:span 2}
+.vaadl{list-style:none;padding:0;margin:6px 0 12px;max-width:760px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.vaadl{grid-template-columns:minmax(0,1fr)}}
+.vaadl li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:#EAF5FB}
+.vaadl b{display:block;color:var(--head);font-size:16px}.vaadl span{display:block;font-size:14px;line-height:1.45}
+.vaadl .ico{margin:0;width:42px;height:42px;flex:none}.vaadl .ico svg{width:22px;height:22px}
+.armylead{font-size:18px;margin:0 0 18px;max-width:46ch}
+.armyfeat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.armyfeat{grid-template-columns:minmax(0,1fr)}}
+.armyfeat li{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(15,40,70,.06)}
+.armyfeat .ico{flex:none;width:42px;height:42px;margin:0}
+.armyfeat .ico svg{width:22px;height:22px}
+.armyfeat b{display:block;color:var(--head);font-size:16px;line-height:1.3}
+.armyfeat span{display:block;font-size:14px;line-height:1.45;margin-top:2px}
+.armyrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:44px}
+@media(max-width:800px){.armyrow{grid-template-columns:minmax(0,1fr)}}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sched time{font-weight:800;font-size:22px;color:var(--sky);white-space:nowrap;direction:ltr;text-align:end}
+.sched b{color:var(--head)}
+.photo{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--card)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.alt{background:var(--card)}
+.alt .card{background:var(--bg)}
+.life{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:26px}
+.life>.card{flex:0 0 calc((100% - 48px)/4)}
+@media(max-width:900px){.life>.card{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:480px){.life>.card{flex-basis:100%}}
+.life .card{text-align:center}.life .ico{margin-inline:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{background:var(--bg);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:15px}
+/* voices */
+.voices{columns:3 260px;column-gap:20px}
+.voices blockquote{break-inside:avoid;margin-bottom:20px}
+blockquote{margin:0;padding:26px;border-radius:20px;background:var(--card);position:relative}
+blockquote p{font-size:19px;margin:0 0 12px;color:var(--ink)}
+blockquote footer{color:var(--muted);font-size:15px}
+.ph{border:2px dashed var(--line);background:transparent}
+.ph p{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:22px}
+.gal figure{flex:0 0 min(78%,380px);margin:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--card)}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.gal figcaption{padding:10px 14px;font-size:15px;color:var(--muted)}
+.galnav{display:flex;gap:10px;margin-top:14px}
+.galnav button{min-height:44px;min-width:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:inherit;font-size:20px;cursor:pointer}
+.reels figure{flex:0 0 min(62%,250px)}
+.reels video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#0c1a33;display:block}
+.video{margin-top:22px;border-radius:20px;padding:22px 24px;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.video p{margin:0;color:#e6f0f8}
+/* team */
+.staff{list-style:none;padding:0;margin:26px auto 4px;max-width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 28px}
+.staff li{display:flex;flex-direction:column;align-items:center;text-align:center;width:130px}
+.sav{width:84px;height:84px;border-radius:50%;overflow:hidden;margin-bottom:8px;border:3px solid #fff;box-shadow:0 4px 14px rgba(15,40,70,.14);background:linear-gradient(135deg,#0F6F8C,#08A6C9);display:flex;align-items:center;justify-content:center}
+.sav img{width:100%;height:100%;object-fit:cover}.sav span{color:#fff;font-weight:800;font-size:26px}
+.staff b{color:var(--head);font-size:16px}.staff .sr{color:var(--sky);font-weight:700;font-size:14px}.staff small{font-size:13px;color:var(--ink)}
+.tav{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;overflow:hidden;background:linear-gradient(135deg,#0F6F8C,#08A6C9);display:flex;align-items:center;justify-content:center;border:4px solid #fff;box-shadow:0 6px 18px rgba(15,40,70,.15)}
+.tav img{width:100%;height:100%;object-fit:cover}.tav span{color:#fff;font-size:38px;font-weight:800}
+.team .card h3{margin-bottom:.15em}.team .role{color:var(--sky);font-weight:700;font-size:15px;margin-bottom:8px;display:block}
+/* news */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.feed{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:760px}
+@media(max-width:600px){.feed{grid-template-columns:minmax(0,1fr)}}
+.post{background:var(--bg);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.post video,.post img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#0c1a33}
+.post .pb{padding:18px 20px 22px}
+.post .meta{font-size:14px;color:var(--muted);margin:0 0 6px}
+.post .cat{color:var(--sky);font-weight:700}
+.post p{margin:0 0 10px;color:var(--muted)}
+.post a{font-weight:700}
+.post.nomedia{border-top:6px solid var(--sky)}
+.empty{color:var(--muted)}
+.more{margin-top:22px;color:var(--ink)}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;color:var(--head)}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--sky)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--muted);max-width:70ch}
+/* register */
+.reg{background:var(--navy);color:#fff}
+.reg h2{color:#fff}.reg .lead{color:#d6e8f6}
+.regbox{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:800px){.regbox{grid-template-columns:minmax(0,1fr)}}
+.contact{background:rgba(255,255,255,.08);border-radius:20px;padding:24px}
+.contact dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px}
+.contact dt{color:var(--sky);font-weight:700;padding-top:6px}.contact dd{margin:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.cv{font-weight:700}.ltr{direction:ltr;unicode-bidi:isolate}
+.cacts{display:flex;flex-wrap:wrap;gap:8px}
+.cact{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px;border-radius:99px;background:#fff;color:#0F2B52;font-weight:700;font-size:14px;text-decoration:none}
+.cact:hover{background:#F2A93B}.cact:focus-visible{outline:3px solid #F2A93B;outline-offset:2px}
+.cact svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.socials{display:flex;gap:8px;flex-wrap:wrap}
+.soc{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);color:var(--navy)}
+.soc svg{width:22px;height:22px}
+.soc:hover{background:var(--sky);color:#fff}
+.reg .soc{background:rgba(255,255,255,.14);color:#fff}
+footer.site .soc{width:40px;height:40px}
+.hsoc{margin-inline-start:auto}.hsoc+.btn{margin-inline-start:0}
+.hsoc{display:none}
+.hsoc .soc{width:38px;height:38px}
+.sched li.key{background:var(--bg);border-radius:12px;padding-inline:12px;border:2px solid var(--sky)}
+.tag{display:inline-block;margin-inline-start:8px;font-size:13px;font-weight:700;background:var(--sand);color:#14223b;border-radius:999px;padding:1px 10px;vertical-align:middle}
+.btn.waze{margin-top:18px;background:#fff;color:#122B52;font-size:17px}
+.btn.waze svg{width:22px;height:22px;fill:none;stroke:#122B52;stroke-width:2}
+.btn.waze:hover{background:var(--ice)}
+/* מרכוז תוכן בכרטיסים */
+.card,.axis,.suit,blockquote,.post .pb{text-align:center}
+.card .ico{margin-inline:auto}
+.feed{margin-inline:auto}
+#teamList{margin-inline:auto}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.chips.open li{background:#fff;color:#122B52;font-weight:700;font-size:17px;border:0;padding:8px 16px}
+.partner{position:relative;display:grid;align-items:center;min-height:420px;color:#fff;background:#0c1a33;overflow:hidden}
+.partner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.partner::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,22,44,.88) 25%,rgba(10,22,44,.55) 75%,rgba(10,22,44,.35))}
+.partner .in{position:relative;z-index:1;max-width:1240px;margin:0 auto;width:100%;padding:clamp(40px,6vw,80px) max(5vw,16px);text-align:center}
+.partner h2{color:#fff;font-size:clamp(32px,4.5vw,50px)}
+.partner p{font-size:clamp(19px,2.2vw,24px);font-weight:700;margin:0 auto 10px;max-width:40ch;text-wrap:balance}
+.partner .sub{font-size:17px;font-weight:400;color:#d6e8f6;max-width:48ch;margin:0 auto 24px}
+.btn.don{color:#fff;min-height:44px;padding:8px 20px;font-size:16px;margin-inline-start:10px}
+.donate{margin-top:20px;font-size:16px;color:#d6e8f6}
+.donate a{color:#fff;font-weight:700}
+footer.site{padding:28px max(5vw,16px);font-size:15px;color:var(--muted);border-top:1px solid var(--line)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+<header>
+  <div class="bar">
+    <a href="#top" aria-label="מכינת משכיות – לראש העמוד"><img src="img/logo.png" alt="לוגו מכינת משכיות, מכינה קדם צבאית"></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="mainNav">תפריט</button>
+    <nav id="mainNav" aria-label="ניווט ראשי">
+      <ul>
+        <li><a href="#how">איך זה עובד</a></li>
+        <li><a href="#dvar">דבר תורה</a></li>
+        <li><a href="#day">יום במכינה</a></li>
+        <li><a href="#voices">חניכים מספרים</a></li>
+        <li><a href="#gallery">גלריה</a></li>
+        <li><a href="#team">הצוות</a></li>
+        <li><a href="#news">מה חדש</a></li>
+        <li><a href="#faq">שאלות</a></li>
+        <li><a href="#register">הרשמה</a></li>
+        <li><a href="#contactBox">צור קשר</a></li>
+        <li><a href="#partner">שותפים בעשייה</a></li>
+      </ul>
+    </nav>
+    <div class="socials hsoc" aria-label="הרשתות החברתיות של המכינה"></div>
+    <a class="btn main" id="regTop" href="#">להרשמה</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="heroTitle">
+  <img src="img/hero.jpg" alt="חניכי המכינה בתצפית מעל בקעת הירדן בשקיעה">
+  <div class="in">
+   <div class="htext">
+    <p class="kicker">מכינה קדם-צבאית לחיים · בקעת הירדן</p>
+    <h1 id="heroTitle">מכינה שלא מפחדת<br>מדרך ארוכה</h1>
+    <p>שנה של אהבה ואתגר לפני הצבא: מסגרת קטנה, צוות שמאמין בך, בית מדרש, שטח וחברים לחיים.</p>
+    <div class="acts">
+      <a class="btn main regLink" href="#">להרשמה ולמועדי הימים הפתוחים</a>
+      <a class="btn ghost" href="#how">איך זה עובד</a>
+    </div>
+    <div class="facts" id="facts"></div>
+   </div>
+  </div>
+</section>
+<div class="trail" aria-hidden="true"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 30 C 200 10, 320 44, 520 24 S 900 8, 1200 28" fill="none" stroke="#4FB3D9" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/></svg></div>
+
+<section class="featband" aria-labelledby="featT">
+  <div class="feat">
+    <video src="vid/v5.mp4" poster="vid/p5.jpg" controls playsinline preload="metadata" aria-label="סרטון: מה אני יודע על עצמי?"></video>
+    <div class="ftext">
+      <p class="kick">סרטון קצר מהמכינה</p>
+      <h2 id="featT">מה אני יודע על עצמי?</h2>
+      <p class="lead">במה אני טוב? במה אני עוד לא? שנה במכינה מתחילה מהשאלות האלה. כאן לומדים להכיר את עצמך באמת, עם צוות שמלווה אותך בדרך.</p>
+      <a class="btn main regLink" href="#">רוצה לגלות? להרשמה</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="howT">
+  <div class="wrap">
+    <h2 id="howT">איך זה עובד</h2>
+    <p class="lead">החזון שלנו: בוגרים שמחים בחלקם, מאמינים בה' ובעצמם, ומפיצים אור דרך נתינה ואהבת ישראל. הכול נבנה סביב שלוש זיקות.</p>
+    <div class="zikot" id="zikot"></div>
+    <div class="axes">
+      <div class="axis a"><h3>ציר הנוכחות: אהבה</h3><p>אדם משמעותי שמאמין בך. קשר אישי עם מוביל הקבוצה, שיחות אישיות ואקלים מכיל.</p></div>
+      <div class="axis b"><h3>ציר האתגר: מסוגלות</h3><p>משמעת, לו"ז, סדנאות, אתגר פיזי ויציאה מאזור הנוחות.</p></div>
+    </div>
+    <div class="suit"><h3>החליפה האישית</h3><p style="margin:0;color:var(--muted)">האיזון בין שני הצירים מותאם לכל חניך: שיחת פתיחה ואמנה אישית, שיחות לאורך השנה ושיחת סיכום.</p></div>
+    <h3 style="margin-top:40px">ארבעה שלבים בשנה</h3>
+    <ol class="stages" id="stages"></ol>
+  </div>
+</section>
+
+<section class="band dvar" id="dvar" aria-labelledby="dvarT">
+  <div class="wrap">
+    <article class="dvarcard" id="dvarCard"></article>
+  </div>
+</section>
+
+<section class="band alt" id="day" aria-labelledby="dayT">
+  <div class="wrap">
+    <div class="day">
+      <div>
+        <h2 id="dayT">יום במכינה</h2>
+        <p class="lead">בוקר בבית המדרש, צהריים של סדנאות וקורסים, ערב חברתי. מגיעים ביום ראשון ויוצאים ביום חמישי בצהריים.</p>
+        <ul class="sched" id="sched" aria-label="דוגמה ליום שני"></ul>
+        <p class="note">דוגמה: יום שני. את הלו"ז של שבוע שלם אפשר לפתוח בשאלה "איך נראה שבוע?".</p>
+      </div>
+      <div class="daypics">
+        <div class="photo"><img src="img/talk.jpg" alt="שיעור במעגל בחדר הלימוד של המכינה" loading="lazy"></div>
+        <div class="photo"><img src="img/dinner.jpg" alt="ארוחת ערב של חניכים עם הרב בחוץ" loading="lazy"></div>
+      </div>
+    </div>
+    <h3 style="margin-top:44px">החיים במכינה</h3>
+    <div class="life" id="life"></div>
+    
+    <div class="armyrow">
+      <div>
+        <h3>הכנה לצבא</h3>
+        <p class="armylead">שנה שלמה של הכנה, בגוף, בראש ובלב. בונים יחד את הדרך לשירות משמעותי.</p>
+        <ul class="armyfeat" id="army"></ul>
+      </div>
+      <div class="armyph">
+        <img src="img/army1.jpg" alt="חניכים נושאים אלונקה במסע עם דגלי ישראל" loading="lazy">
+        <img src="img/army2.jpg" alt="אימון שכיבות סמיכה בקבוצה על הדשא" loading="lazy">
+        <img src="img/army3.jpg" alt="אימון ריצה במגרש בשקיעה" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="voices" aria-labelledby="voicesT">
+  <div class="wrap">
+    <h2 id="voicesT">חניכים מספרים</h2>
+    <div class="voices" id="quotes"></div>
+    <p class="note" id="quotesBy"></p>
+  </div>
+</section>
+
+<section class="band alt" id="gallery" aria-labelledby="galT">
+  <div class="wrap">
+    <h2 id="galT">מהשנה שלנו</h2>
+    <div class="gal" id="gal" tabindex="0" aria-label="גלריית תמונות, אפשר לגלול לצדדים"></div>
+    <div class="galnav"><button id="gPrev" aria-label="התמונה הקודמת">›</button><button id="gNext" aria-label="התמונה הבאה">‹</button></div>
+    <h3 style="margin-top:44px">סרטונים מהמכינה</h3>
+    <div class="gal reels" id="reels" tabindex="0" aria-label="סרטונים קצרים מהמכינה, אפשר לגלול לצדדים"></div>
+    <div class="galnav"><button id="rPrev" aria-label="הסרטון הקודם">›</button><button id="rNext" aria-label="הסרטון הבא">‹</button></div>
+  </div>
+</section>
+
+<section class="band team" id="team" aria-labelledby="teamT">
+  <div class="wrap">
+    <h2 id="teamT">הצוות</h2>
+    <p class="lead">צוות קטן וקרוב, שנמצא איתכם כל השבוע.</p>
+    <div class="grid3" id="teamList" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:900px"></div>
+    <ul class="staff" id="staffList" aria-label="אנשי הצוות"></ul>
+    <p class="note" id="teamRoles" style="text-align:center"></p>
+  </div>
+</section>
+
+<section class="band alt news" id="news" aria-labelledby="newsT">
+  <div class="wrap">
+    <h2 id="newsT">מה חדש במשכיות</h2>
+    <p class="lead">שבועות מיוחדים, ימים פתוחים, שמחות ואירועים מהמשפחה של משכיות.</p>
+    <div class="filters" id="newsFilters" role="group" aria-label="סינון עדכונים לפי נושא"></div>
+    <div class="feed" id="newsList" aria-live="polite"></div>
+    <p class="empty" id="newsEmpty" hidden>אין עדיין עדכונים בנושא הזה.</p>
+    <div class="morerow">
+      <button class="btn ghost more" id="newsMore" hidden>עוד עדכונים</button>
+      <button class="btn ghost more" id="newsLess" hidden>פחות עדכונים</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faqT">
+  <div class="wrap" style="max-width:900px">
+    <h2 id="faqT">שאלות נפוצות</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="band reg" id="register" aria-labelledby="regT">
+  <div class="wrap regbox">
+    <div>
+      <h2 id="regT">בואו להכיר אותנו מקרוב</h2>
+      <p class="lead">בואו ליום פתוח: מכירים את המקום, את הצוות ואת החניכים.</p>
+      <ul class="chips open" id="openDays"></ul>
+      <p id="openInfo" style="color:#d6e8f6;max-width:60ch"></p>
+      <a class="btn main regLink" href="#">לטופס ההרשמה</a>
+    </div>
+    <div class="contact" id="contactBox" tabindex="-1">
+      <h3 style="color:#fff">יצירת קשר</h3>
+      <dl id="contact"></dl>
+      <p style="margin:18px 0 8px;color:#d6e8f6">עקבו אחרינו:</p>
+      <div class="socials" aria-label="הרשתות החברתיות של המכינה"></div>
+    </div>
+  </div>
+</section>
+<section class="partner" id="partner" aria-labelledby="partT">
+  <img src="img/summit.jpg" alt="" aria-hidden="true">
+  <div class="in">
+    <h2 id="partT">מאמינים במה שאנחנו עושים?</h2>
+    <p>מוזמנים להשתתף איתנו בעשייה המבורכת!</p>
+    <p class="sub">כל שותפות עוזרת לנו להמשיך ללוות צעירים בדרך לשירות משמעותי ולחיים של אמונה, נתינה ושמחה.</p>
+    <a class="btn main" id="partBtn" href="#" target="_blank" rel="noopener">להשתתפות בעשייה</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="socials" aria-label="הרשתות החברתיות של המכינה"></div>
+    <span>© מכינת משכיות, מכינה קדם-צבאית לחיים · יישוב משכיות, בקעת הירדן</span>
+    <span id="access">האתר נבנה לפי עקרונות נגישות (ניגודיות, ניווט במקלדת, טקסט חלופי לתמונות). הצהרת נגישות מלאה תתווסף לפני העלייה לאוויר.</span>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== תוכן האתר: לעדכון, משנים רק כאן ===== */
+const SITE = {
+  regUrl: "https://forms.gle/t4spX43jLGzmJjD9A",
+  facts: [["24","שנות מכינה"],["4","שלבים בשנה"],["3","זיקות: לעצמי, לה' ולכלל"]],
+  zikot: [
+    ["חיבור לעצמי","חוזקות, כתיבה, התבוננות וחיזוק פיזי.","self"],
+    ["חיבור לה'","לימוד בגובה העיניים, אמונה, התבודדות ושמחה.","book"],
+    ["חיבור לכלל","הכנה לשירות, עין טובה, אחריות על המכינה והתנדבות.","people"]],
+  stages: [["הסתגלות","עד שבועיים אחרי החגים"],["למידה","עד חודש אחרי חנוכה"],["הפנמה","עד פסח"],["יישום","עד סוף השנה"]],
+  week: [
+    ["יום א׳",[["07:30","חזרה מהבית"],["13:30","איסוף והתארגנות"],["15:00","נחיתה רכה בחדר האוכל"],["16:30","שיחת פתיחת שבוע","key"],["17:00","שיעור כללי","klali"],["18:00","אימון גופני","fit"],["20:00","ערבית"],["20:30","ארוחת ערב"],["21:00","פעילות ערב","sadna"]]],
+    ["יום ב׳",[["07:30","השכמה"],["08:00","מפגש בוקר","key"],["08:30","תפילה"],["09:30","ארוחת בוקר"],["10:00","שיעורי קודש","kodesh"],["13:30","מנחה"],["14:00","ארוחת צהריים"],["15:00","שיעור כללי","klali"],["16:30","שיעור כללי","klali"],["17:30","סדנה","sadna"],["19:30","ערבית"],["20:00","פעילות ערב","sadna"],["21:00","ארוחת ערב"],["21:30","זמן חופשי"]]],
+    ["יום ג׳",[["07:00","השכמה"],["07:20","מפגש בוקר","key"],["07:30","תפילה"],["08:30","ארוחת בוקר"],["09:30","התנדבות בקהילה","vol"],["13:00","מנחה"],["13:30","ארוחת צהריים"],["15:00","שיעור כללי","klali"],["16:30","שיעור כללי","klali"],["17:45","סדנה","sadna"],["20:00","ערבית"],["20:30","ארוחת ערב"],["21:00","סדנה","sadna"]]],
+    ["יום ד׳",[["07:30","השכמה"],["08:00","מפגש בוקר","key"],["08:30","תפילה"],["09:30","ארוחת בוקר"],["10:30","שיעורי קודש","kodesh"],["13:00","סיכום שבוע","key"],["13:45","מנחה"],["14:00","ארוחת צהריים"],["15:00","סדנה","sadna"],["17:00","שיעור כללי","klali"],["18:00","מטלות סוף שבוע"],["19:00","ניקיון חדרים"],["20:00","ערבית"],["20:30","ארוחת ערב"],["21:00","שיעור ערב","kodesh"]]],
+    ["יום ה׳",[["07:30","השכמה"],["08:00","מפגש בוקר","key"],["08:30","תפילה"],["09:30","ארוחת בוקר"],["10:00","בישולים לשבת וסגירת המכינה"],["12:00","יציאה הביתה"]]]
+  ],
+  year: [
+    ["אוגוסט","א׳",[["פתיחת שנה","ev"],["טיול פתיחת שנה","sp"]]],
+    ["ספטמבר","א׳",[["שבת ראשונה","ev"],["שבוע תשובה","sp"],["חופשת חגים","hol"]]],
+    ["אוקטובר","ב׳",[["חופשת חגים","hol"],["מעבר משלב א׳ לב׳","ev"],["מסע עלייה לסרטבה","sp"]]],
+    ["נובמבר","ב׳",[["שבוע הורדת חסמים","sp"]]],
+    ["דצמבר","ב׳",[["שבת ומסיבת חנוכה","ev"],["חופשת חנוכה","hol"],["שבוע גלות וגאולה (מסע זהות)","sp"]]],
+    ["ינואר","ב׳",[["שבוע ירושלים","sp"],["מעבר משלב ב׳ לג׳","ev"]]],
+    ["פברואר","ג׳",[["שבוע משפחה","sp"],["יום הורים","ev"]]],
+    ["מרץ","ג׳",[["טיול הפוגה","sp"],["שבוע שמחה","sp"],["פורים במכינה","ev"],["חופשת פורים","hol"]]],
+    ["אפריל","ד׳",[["שבוע עבודה","sp"],["חופשת פסח","hol"]]],
+    ["מאי","ד׳",[["מעבר משלב ג׳ לד׳","ev"],["טקס יום השואה","ev"],["טקס יום הזיכרון","ev"],["ל״ג בעומר","ev"],["שבוע התנדבות","sp"]]],
+    ["יוני","ד׳",[["שבוע עם ישראל","sp"],["שבת סיום","ev"],["שבוע חידוש","sp"]]],
+    ["יולי","",[["טקס סיום שנה","ev"]]]
+  ],
+  schedule: [["07:30","השכמה וקפה"],["08:00","מפגש בוקר","key"],["08:30","תפילה"],["10:00","שיעורי בוקר בבית המדרש"],["15:00","שיעור כללי"],["16:30","סדנאות"],["18:00","כושר"],["20:00","ערבית"],["20:30","ארוחת ערב"],["21:00","חברתי והווי"]],
+  life: [["נגרייה וריתוך","בונים במו ידיים.","tools","carp3"],["גינון וחממה","עבודת אדמה וגידול ירקות.","sprout","plant"],["חדר כושר","הכנה פיזית לשירות.","dumbbell","gym"],["המטבח","מבשלים יחד לכל המכינה.","pot","kitchen"],["בית המדרש","ספרייה ומקום ללימוד ולתפילה.","book","library3"],["חדר מוזיקה","מקום לנגן, לשיר ולהתבטא.","music","music"],["פינת חי","אחריות ויחס לבעלי חיים.","leaf","pets2"]],
+  army: [["הרצאות והכנה לשירות","מה מחכה בצבא ואיך מתכוננים.","mic"],["מורשת קרב","סיפורי גבורה, והמקומות שבהם קרו.","medal"],["שבוע ניווטים","ניווט בשטח עם מפה ומצפן.","compass"],["ביקור ביחידות","להכיר מקרוב לפני הגיוס.","shield"],["מדריך כושר מוסמך","בונים כושר בהדרגה, לקראת הגיבושים.","dumbbell"],["משולש הגיוס","היכולות שלך, הצורך של הצבא והרצון שלך.","triangle"]],
+  vaadot: [["מטבח","pot","תורנויות, מחסן האוכל, קניות וניקיון."],["נגריה","tools","בונים מוצרים למכירה, ציוד ובטיחות."],["גינון","sprout","נראות המכינה, משימות הגינון ופרויקטים."],["בית מדרש","book","גבאים, סידור בית המדרש, הספרייה ושדרוגה."],["שמחה","music","האווירה הטובה, ראשי חודשים, חגים וערבי הווי."],["גיוס תלמידים","people","דואגים לאורחים, יוצאים לבתי ספר ולגיוס שבושים."],["התנדבות","heart","הקשר עם מקומות ההתנדבות וניהולה השוטף."],["טיולים ושטח","compass","ציוד השטח, שמירה ושדרוג, וניהול הציוד בטיולים."]],
+  quotesBy: "חניכי מחזור כ\"ג, משאלון סוף השנה (בעילום שם)",
+  quotes: ["הכרתי אנשים חדשים, המכינה הייתה לי פה כמו בית, ויותר מזה עשיתי דברים שלא עשיתי בחוץ.","היה לי חוויה נהדרת עם משפחת משכיות היקרה. כל אחד ואחד במכינה יש בו משהו מיוחד.","הרבה כלים לחיים.","המקום הכי טוב שמצאתי בחיים.","התמיכה, האהבה, התורה והחינוך נכנסים, ואתם עושים שינוי גדול בעולמות של כל אחד מאיתנו.","חשבתי הרבה והצלחתי להגיע למסקנות טובות ברוך השם.","יש התאמה לכל חניך לפי עצמו ולפי רצונותיו, זה מיוחד ואני מאוד אוהב את זה."],
+  gallery: [["hike","בדרך, במסע"],["climb","עלייה לתצפית"],["summit","בפסגה, מעל הבקעה"],["greenhouse","עבודה בחממה"],["circle","שיחה במעגל"],["booth","ביריד המכינות"],["sunrise","זריחה בבקעה"],["peak","מנוחה בפסגה"],["fair","הצוות והחניכים"]],
+  videoUrl: "https://www.youtube.com/channel/UCiiiNBErEd4EFJPWUb0h3oQ", /* אפשר להחליף בקישור לסרטון מסוים */
+  reels: [["v1","סיור במכינה"],["v3","שבוע חוזקות וחולשות"],["v4","סוף שנה"],["v9","מילה מהרב"],["v10","תהיה מי שאתה"],["v11","נתראה במכינה"],["v8","בואו להירשם"],["v2","בדרך לירושלים"],["v6","עולים לירושלים"]],
+  social: [["פייסבוק","https://www.facebook.com/maskyot/","fb"],["אינסטגרם","https://www.instagram.com/maskiyyot/","ig"],["יוטיוב","https://www.youtube.com/channel/UCiiiNBErEd4EFJPWUb0h3oQ","yt"],["טיקטוק","https://www.tiktok.com/@maskyot","tt"]],
+  dvar: {
+    video: "BzsZE65yjlQ",
+    parasha: "וישלח",
+    title: "",
+    text: "",
+    by: "הרב שלמה אזואלוס",
+    url: ""
+  },
+  team: [["הרב שלמה אזואלוס","רב המכינה ומקים המכינה","הקים את המכינה לפני 24 שנה.","rav"],["אלון בניהו","ראש המכינה","בוגר מחזור ח' של המכינה. שירת בנצח יהודה בתפקידי פיקוד וקצונה.","alon2"]],
+  staff: [["עוז אביעד","רכז","","oz"],["שילה קליין","מוביל קבוצה","","shilo"],["דוד בלו","מדריך","","david"],["מתן שנוייס","עו\"ס המכינה","","matan"]],
+  teamRoles: "",
+  openDays: ["יום שני, 14.12.26","יום שני, 28.12.26","יום שני, 4.1.27"],
+  openInfo: "הגעה ליישוב מחולה עד 12:00 (משם נוסעים יחד), או ישירות למכינה ביישוב משכיות עד 13:00. סיום ב-17:00, ואפשר גם ללון.",
+  /* עדכונים: מוסיפים פריט חדש בראש הרשימה. cat: אחד מהנושאים ב-newsCats. date/img/video/link לא חובה */
+  newsCats: [["all","הכול"],["open","ימים פתוחים"],["weeks","שבועות מיוחדים"],["joy","שמחות"],["memorial","אזכרות"],["general","מהמכינה"]],
+  news: [
+    {cat:"open", date:"14.12.26 · 28.12.26 · 4.1.27", title:"ימים פתוחים לקראת מחזור כ\"ה", text:"ימי שני. הגעה ליישוב מחולה עד 12:00 או ישירות למשכיות עד 13:00, סיום ב-17:00. ההרשמה בטופס.", link:"reg", img:"booth"},
+    {cat:"weeks", title:"שבוע חוזקות וחולשות", text:"שבוע מיוחד במדבר: להכיר את הכוחות שלנו ואת מה שעוד צריך לחזק.", video:"v3"},
+    {cat:"weeks", title:"עולים לירושלים", text:"שבוע עם ישראל: מסע לירושלים, עד הכותל.", video:"v6"},
+    {cat:"weeks", title:"בדרך לירושלים", text:"מסע העלייה לירושלים: שטח, אתגר וחברים לדרך.", video:"v2"},
+    {cat:"general", title:"סוף שנה", text:"סיכום שנה של אהבה, אתגר וצמיחה.", video:"v4"}
+  ],
+  faq: [
+    ["למי המכינה מתאימה?","לצעירים לפני גיוס שמחפשים מסגרת קטנה, מכילה ותומכת, עם בית מדרש לצד עשייה, שטח ואתגר.","who"],
+    ["איך נראה שבוע?","מגיעים ביום ראשון ויוצאים ביום חמישי בצהריים. כל בוקר נפתח במפגש בוקר, אחריו שיעורי קודש, ואחר הצהריים שיעורים כלליים וסדנאות. בסוף כל חודש יש שבוע מיוחד בנושא אחר. כך נראה שבוע לדוגמה:","week"],
+    ["איך בנויה השנה?","השנה מחולקת לארבעה שלבים, ובכל חודש יש שבוע מיוחד, אירועים וטקסים. כך נראית שנה במכינה:","year"],
+    ["מה זה ועדות?","הוועדות הן לא מטלה. הן המגרש המרכזי שבו כל חניך מפתח אחריות, יוזמה ותחושת מסוגלות. כל חניך לוקח תחום בחיי המכינה, יחד עם עוד כמה חברים, ומוביל אותו לאורך השנה. אלה הוועדות:","vaad"],
+    ["מה עם הכנה לצבא?","הרצאות, מורשת קרב, שבוע ניווטים, ביקור ביחידות ואימון עם מדריך כושר מוסמך. את המסלול לשירות בונים לפי \"משולש הגיוס\": היכולות של החניך, הצורך של הצבא והרצון שלו.","army"],
+    ["מה צריך כדי להתקבל?","בעיקר לבוא ולרצות. מתחילים ביום פתוח ובטופס ההרשמה, ומשם ממשיכים בשיחה איתנו.","accept"],
+    ["איך נרשמים?","ממלאים את טופס ההרשמה. בטופס נמצאים גם מועדי הימים הפתוחים.","reg"],
+    ["איך מגיעים למכינה?","ליישוב מחולה עד 12:00 ומשם נוסעים יחד, או ישירות למשכיות עד 13:00. בתחבורה ציבורית: מירושלים ומבית שאן למחולה בקווים 961, 966 ו-967, ומאריאל למשכיות בקו 130.","go"]],
+  moovitUrl: "https://moovitapp.com/?to=" + encodeURIComponent("משכיות") + "&tll=32.3175_35.50222&lang=he",
+  wazeUrl: "https://waze.com/ul?q=" + encodeURIComponent("משכיות") + "&navigate=yes",
+  contact: [
+    ["ראש המכינה","050-7580208",[["tel:0507580208","חיוג","phone"],["https://wa.me/972507580208","וואטסאפ","wa"]]],
+    ["משרד המכינה","04-6581834",[["tel:046581834","חיוג","phone"]]],
+    ["מייל","maskyot@gmail.com",[["mailto:maskyot@gmail.com","שליחת מייל","mail"]]],
+    ["מקום","יישוב משכיות, בקעת הירדן",[["WAZE","ניווט ב-Waze","pin"],["MOOVIT","תחבורה ציבורית","bus"]]]
+  ],
+  donateUrl: "https://did.li/TROMAH",
+  donateText: "רוצים לעזור למכינה?"
+};
+/* ===== עד כאן התוכן ===== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICONS = {
+  heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+  medal:'<circle cx="12" cy="15" r="5"/><path d="M8 3l4 7 4-7M12 13v4"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  triangle:'<path d="M12 4l9 16H3z"/><circle cx="12" cy="4" r="1.5"/><circle cx="21" cy="20" r="1.5"/><circle cx="3" cy="20" r="1.5"/>',
+  self:'<circle cx="12" cy="7" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',
+  book:'<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>',
+  people:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M12 20c0-3 2-5 4-5s6 2 6 5"/>',
+  pot:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3"/>',
+  dumbbell:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+  leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/>',
+  tools:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M13 7l4 4M16 3l5 5"/>',
+  sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3 3-5 7-5 0 3-3 5-7 5z"/>',
+  music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'
+};
+const SOC = {
+  fb:'<path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V9c0-.6.4-1 1-1z" fill="currentColor"/>',
+  ig:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>',
+  yt:'<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/>',
+  tt:'<path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46V8.1A6.5 6.5 0 1 0 17 14.5V9.2a6.7 6.7 0 0 0 3.5 1V7.2A3.6 3.6 0 0 1 17 3z" fill="currentColor"/>'};
+const socialHTML = () => SITE.social.map(([n,u,k]) => `<a class="soc" href="${esc(u)}" target="_blank" rel="noopener" aria-label="מכינת משכיות ב${esc(n)}" title="${esc(n)}"><svg viewBox="0 0 24 24" aria-hidden="true">${SOC[k]}</svg></a>`).join('');
+document.querySelectorAll('.socials').forEach(el => el.innerHTML = socialHTML());
+const ico = k => `<div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[k]||""}</svg></div>`;
+const $ = id => document.getElementById(id);
+
+document.querySelectorAll('.regLink,#regTop').forEach(a => { a.href = SITE.regUrl; a.target = "_blank"; a.rel = "noopener"; });
+$('facts').innerHTML = SITE.facts.map(([n,t]) => `<div><b>${esc(n)}</b>${esc(t)}</div>`).join('');
+$('zikot').innerHTML = SITE.zikot.map(([h,p,i]) => `<div class="card">${ico(i)}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+$('stages').innerHTML = SITE.stages.map(([b,s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+const weekHTML = () => `<ul class="legend" aria-label="מקרא"><li><i class="k-key"></i>מפגש בוקר</li><li><i class="k-kodesh"></i>שיעור קודש</li><li><i class="k-klali"></i>שיעור כללי</li><li><i class="k-sadna"></i>סדנה</li><li><i class="k-vol"></i>התנדבות</li><li><i class="k-fit"></i>אימון גופני</li><li><i class="k-base"></i>תפילות, ארוחות ושגרה</li></ul><div class="week scroll" tabindex="0" aria-label="לו״ז שבועי לדוגמה">${SITE.week.map(([d,items]) => `<div class="wday"><h4>${esc(d)}</h4><ol>${items.map(([t,w,k]) => `<li class="k-${esc(k||'base')}"><time>${esc(t)}</time><span>${esc(w)}</span></li>`).join('')}</ol></div>`).join('')}</div><p class="note">שבוע רגיל. בשבועות המיוחדים הלו״ז משתנה.</p>`;
+const STG = {"א׳":"s1","ב׳":"s2","ג׳":"s3","ד׳":"s4"};
+const yearHTML = () => `<ul class="legend" aria-label="מקרא"><li><i class="y-sp"></i>שבוע מיוחד או טיול</li><li><i class="y-ev"></i>אירוע, טקס או שבת</li><li><i class="y-hol"></i>חופשה</li></ul><ol class="stagebar" aria-label="שלבי השנה"><li class="s1">שלב א׳ · הסתגלות</li><li class="s2">שלב ב׳ · למידה</li><li class="s3">שלב ג׳ · הפנמה</li><li class="s4">שלב ד׳ · יישום</li></ol><div class="year">${SITE.year.map(([m,st,ev]) => `<div class="ymon ${STG[st]||''}"><h4>${esc(m)}${st?`<span>שלב ${esc(st)}</span>`:''}</h4><ul>${ev.map(([t,k]) => `<li class="y-${esc(k)}">${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+$('sched').innerHTML = SITE.week[1][1].map(([t,w,k]) => { const key = w === 'מפגש בוקר'; return `<li${key?' class="key"':''}><time>${esc(t)}</time><b>${esc(w)}${key?' <span class="tag">הלב של היום</span>':''}</b></li>`; }).join('');
+{ const d = SITE.dvar, has = d.text.trim() !== '';
+  $('dvarCard').innerHTML = `<p class="kick">דבר תורה לשבוע${d.parasha?` · פרשת ${esc(d.parasha)}`:''}</p><h2 id="dvarT">${esc(d.title || 'דבר התורה של הרב')}</h2>${d.video ? `<a class="dvid" href="https://youtu.be/${esc(d.video)}" target="_blank" rel="noopener" aria-label="לצפייה בדבר התורה ביוטיוב: פרשת ${esc(d.parasha)}"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vt">פרשת ${esc(d.parasha)}</span><span class="vs">לצפייה ביוטיוב</span></a>` : ''}${has ? d.text.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('') : (d.video ? '' : '<p class="ph">[טיוטה: כאן ייכנס דבר התורה של השבוע]</p>')}<p class="by">${esc(d.by)}</p>${d.url?`<a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">לקריאה המלאה</a>`:''}`; }
+$('life').innerHTML = SITE.life.map(([h,p,i,im]) => `<div class="card pcard">${im ? `<img src="img/${esc(im)}.jpg" alt="${esc(h)}" loading="lazy">` : `<div class="pph" aria-hidden="true">${ico(i)}</div>`}<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
+
+$('quotes').innerHTML = SITE.quotes.map(q => `<blockquote><p>״${esc(q)}״</p></blockquote>`).join('');
+$('quotesBy').textContent = SITE.quotesBy;
+$('army').innerHTML = SITE.army.map(([h,p,i]) => `<li>${ico(i)}<div><b>${esc(h)}</b><span>${esc(p)}</span></div></li>`).join('');
+$('teamRoles').textContent = SITE.teamRoles; $('teamRoles').hidden = !SITE.teamRoles;
+$('staffList').innerHTML = SITE.staff.map(([n,r,p,img]) => `<li><div class="sav">${img?`<img src="img/${esc(img)}.jpg" alt="${esc(n)}" loading="lazy">`:`<span aria-hidden="true">${esc(n.split(/\s+/).map(w=>w[0]).join('').slice(0,2))}</span>`}</div><b>${esc(n)}</b><span class="sr">${esc(r)}</span>${p?`<small>${esc(p)}</small>`:''}</li>`).join('');
+$('openDays').innerHTML = SITE.openDays.map(d => `<li>${esc(d)}</li>`).join('');
+$('openInfo').textContent = SITE.openInfo;
+$('gal').innerHTML = SITE.gallery.map(([f,c]) => `<figure><img src="img/${esc(f)}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+$('reels').innerHTML = SITE.reels.map(([f,c]) => `<figure><video src="vid/${esc(f)}.mp4" poster="vid/${esc(f.replace('v','p'))}.jpg" controls playsinline preload="none" aria-label="${esc(c)}"></video><figcaption>${esc(c)}</figcaption></figure>`).join('');
+document.querySelectorAll('#reels video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('#reels video').forEach(o => { if (o !== v) o.pause(); })));
+
+$('teamList').innerHTML = SITE.team.map(([n,r,p,img]) => { const ini = (n||'').replace(/^הרב\s+/,'').split(/\s+/).map(w => w[0]||'').join('').slice(0,2); return `<div class="card"><div class="tav">${img?`<img src="img/${esc(img)}.jpg" alt="${esc(n)}" loading="lazy">`:`<span aria-hidden="true">${esc(ini)}</span>`}</div><span class="role">${esc(r)}</span>${n?`<h3>${esc(n)}</h3>`:''}<p>${esc(p)}</p></div>`; }).join('');
+let newsCat = 'all', newsShown = 2;
+const catName = c => (SITE.newsCats.find(x => x[0] === c) || ['',''])[1];
+$('newsFilters').innerHTML = SITE.newsCats.map(([k,n]) => `<button type="button" data-cat="${esc(k)}" aria-pressed="${k==='all'}">${esc(n)}</button>`).join('');
+const renderNews = () => {
+  const list = SITE.news.filter(n => newsCat === 'all' || n.cat === newsCat);
+  $('newsList').innerHTML = list.slice(0, newsShown).map(n => {
+    const media = n.video ? `<video src="vid/${esc(n.video)}.mp4" poster="vid/${esc(n.video.replace('v','p'))}.jpg" controls playsinline preload="none" aria-label="${esc(n.title)}"></video>` : n.img ? `<img src="img/${esc(n.img)}.jpg" alt="" loading="lazy">` : '';
+    const href = n.link === 'reg' ? SITE.regUrl : n.link;
+    return `<article class="post${media?'':' nomedia'}">${media}<div class="pb"><p class="meta"><span class="cat">${esc(catName(n.cat))}</span>${n.date?` · <span>${esc(n.date)}</span>`:''}</p><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${n.link==='reg'?'להרשמה':'לפרטים'}</a>`:''}</div></article>`;
+  }).join('');
+  $('newsEmpty').hidden = list.length > 0;
+  $('newsMore').hidden = list.length <= newsShown;
+  $('newsLess').hidden = newsShown <= 2 || list.length <= 2;
+};
+$('newsFilters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; newsCat = b.dataset.cat; newsShown = 2; $('newsFilters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderNews(); });
+$('newsMore').addEventListener('click', () => { newsShown += 2; renderNews(); });
+$('newsLess').addEventListener('click', () => { newsShown = 2; renderNews(); $('news').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+renderNews();
+$('faqList').innerHTML = SITE.faq.map(([q,a,l]) => `<details><summary>${esc(q)}</summary><p>${esc(a || 'התשובה תתעדכן בקרוב. בינתיים אפשר לשאול אותנו במייל או בטלפון.')}</p>${l==='reg'?`<p><a class="btn main" href="${esc(SITE.regUrl)}" target="_blank" rel="noopener">לטופס ההרשמה</a></p>`:''}${l==='week'?weekHTML():''}${l==='year'?yearHTML():''}${l==='who'?`<div class="faqvis"><span class="bigemo" aria-hidden="true">🤗</span><svg class="hug" viewBox="0 72 560 132" role="img" aria-label="איור: קבוצת חבר׳ה מחובקים בשורה"><g class="hf" style="animation-delay:0.00s"><path d="M30 200 q0-62 30-62 q30 0 30 62z" fill="#0F6F8C"/><circle cx="60" cy="112" r="22" fill="#F4C9A0"/><path d="M38 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:0.18s"><path d="M103 200 q0-62 30-62 q30 0 30 62z" fill="#F2A93B"/><circle cx="133" cy="112" r="22" fill="#F4C9A0"/><path d="M111 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:0.36s"><path d="M177 200 q0-62 30-62 q30 0 30 62z" fill="#1590B0"/><circle cx="207" cy="112" r="22" fill="#F4C9A0"/><path d="M185 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:0.54s"><path d="M250 200 q0-62 30-62 q30 0 30 62z" fill="#C9563C"/><circle cx="280" cy="112" r="22" fill="#F4C9A0"/><path d="M258 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:0.72s"><path d="M323 200 q0-62 30-62 q30 0 30 62z" fill="#203A8C"/><circle cx="353" cy="112" r="22" fill="#F4C9A0"/><path d="M331 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:0.90s"><path d="M397 200 q0-62 30-62 q30 0 30 62z" fill="#08A6C9"/><circle cx="427" cy="112" r="22" fill="#F4C9A0"/><path d="M405 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:1.08s"><path d="M470 200 q0-62 30-62 q30 0 30 62z" fill="#6B8F3A"/><circle cx="500" cy="112" r="22" fill="#F4C9A0"/><path d="M478 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><path d="M32 160 Q97 146 133 156 Q170 146 207 156 Q243 146 280 156 Q317 146 353 156 Q390 146 427 156 Q463 146 500 156 L528 160" fill="none" stroke="#F4C9A0" stroke-width="11" stroke-linecap="round"/></svg><p>קבוצה קטנה, חברים לדרך, ובית שמחכה לך.</p></div>`:''}${l==='accept'?'<img class="faqimg flyer" src="img/odflyer.jpg" alt="אתם מוזמנים ליום פתוח במכינת משכיות, מכינה קדם-צבאית בבקעת הירדן" loading="lazy">':''}${l==='go'?`<div class="faqvis go"><span class="bigemo" aria-hidden="true">🚌</span><p class="gobtns"><a class="btn moovit" href="${esc(SITE.moovitUrl)}" target="_blank" rel="noopener">🚍 מסלול בתחבורה ציבורית (Moovit)</a><a class="btn wz" href="${esc(SITE.wazeUrl)}" target="_blank" rel="noopener">🚗 ניווט ב-Waze</a></p></div>`:''}${l==='vaad'?`<ul class="vaadl">${SITE.vaadot.map(([v,i,d]) => `<li>${ico(i)}<div><b>${esc(v)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul>`:''}${l==='army'?'<img class="faqimg" src="img/sand.jpg" alt="חניכים בזחילה בחול באימון כושר" loading="lazy">':''}</details>`).join('');
+{ const CI = {phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>', wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>', bus:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 20v-3M16 20v-3"/><circle cx="8.5" cy="14" r="1"/><circle cx="15.5" cy="14" r="1"/>'};
+  const url = u => u === 'WAZE' ? SITE.wazeUrl : u === 'MOOVIT' ? SITE.moovitUrl : u;
+  $('contact').innerHTML = SITE.contact.map(([k,v,acts]) => `<dt>${esc(k)}</dt><dd><span class="cv${/^[0-9a-z@.\-]+$/i.test(v)?' ltr':''}">${esc(v)}</span><span class="cacts">${acts.map(([u,t,i]) => `<a class="cact" href="${esc(url(u))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${CI[i]}</svg>${esc(t)}</a>`).join('')}</span></dd>`).join(''); }
+
+$('partBtn').href = SITE.donateUrl;
+
+const btn = $('menuBtn'), nav = $('mainNav');
+btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+const scroller = (box, prev, next) => {
+  const step = d => { const f = box.querySelector('figure'); if (!f) return; box.scrollBy({ left: d * (f.getBoundingClientRect().width + 14), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  $(next).addEventListener('click', () => step(-1));
+  $(prev).addEventListener('click', () => step(1));
+  box.addEventListener('keydown', e => { if (e.target.tagName === 'VIDEO') return; if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
+};
+scroller($('gal'), 'gPrev', 'gNext');
+scroller($('reels'), 'rPrev', 'rNext');
+}
+</script>
+</body>
+</html>
