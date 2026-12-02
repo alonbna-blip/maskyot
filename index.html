@@ -107,13 +107,32 @@ nav a:hover{color:var(--sky)}
 .axis{border-radius:20px;padding:24px;color:#fff}.axis h3{color:#fff}.axis p{margin:0;color:#e6f0f8}
 .axis.a{background:var(--navy)}.axis.b{background:#1f6f93}
 .suit{margin-top:20px;padding:20px 24px;border-radius:20px;border:2px dashed var(--sky)}
-.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;counter-reset:s;list-style:none;padding:0}
-.stages li{position:relative;padding:44px 14px 0;text-align:center}
-.stages li::before{counter-increment:s;content:counter(s);position:absolute;top:0;inset-inline-start:50%;translate:50% 0;width:34px;height:34px;border-radius:50%;background:var(--sky);color:#0c1a33;font-weight:800;display:grid;place-items:center}
-.stages li::after{content:"";position:absolute;top:17px;inset-inline-start:calc(50% + 22px);width:calc(100% - 44px);border-top:3px dotted var(--sky)}
-.stages li:last-child::after{display:none}
-.stages b{display:block;color:var(--head);font-size:19px}.stages span{color:var(--muted);font-size:15px}
-@media(max-width:600px){.stages{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:20px}.stages li::after{display:none}}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;list-style:none;padding:0}
+.stages li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+.stn{position:relative;z-index:1;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;background:#fff;color:#0F6F8C;border:3px solid #9fd3e6;transition:background .5s,color .5s,border-color .5s,transform .5s}
+.stc{position:absolute;top:25px;inset-inline-start:calc(50% + 34px);width:calc(100% - 68px + 18px);height:4px;background:#d5e8f2;border-radius:4px}
+.stc i{position:absolute;inset:0;background:#0F6F8C;border-radius:4px;transform:scaleX(0);transform-origin:right;transition:transform .7s ease}
+.stc::after{content:"";position:absolute;inset-inline-end:-6px;top:-5px;border:7px solid transparent;border-inline-end:0;border-inline-start:9px solid #d5e8f2;transition:border-color .3s .6s}
+.stb{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 14px;flex:1;width:100%;transition:transform .5s,box-shadow .5s,border-color .5s}
+.stb small{display:block;color:var(--sky);font-weight:700;font-size:13px}
+.stb b{display:block;color:var(--head);font-size:21px;margin:2px 0 6px}
+.stb p{margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.5}
+.stb em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;background:#EAF5FB;color:#0F6F8C;border-radius:99px;padding:3px 10px}
+.stages li.lit .stn{background:#0F6F8C;color:#fff;border-color:#0F6F8C;transform:scale(1.08)}
+.stages li.lit .stb{border-color:#9fd3e6;box-shadow:0 10px 26px rgba(15,40,70,.08);transform:translateY(-4px)}
+.stages li.flow .stc i{transform:scaleX(1)}.stages li.flow .stc::after{border-inline-start-color:#0F6F8C}
+.resp{display:flex;align-items:center;gap:12px;margin:22px auto 0;max-width:760px;font-weight:700;font-size:14px;color:var(--head)}
+.rbar{flex:1;height:10px;border-radius:10px;background:#d5e8f2;overflow:hidden;position:relative}
+.rbar i{position:absolute;inset:0;background:linear-gradient(270deg,#0F2B52,#0F6F8C 40%,#4FB6D6 75%,#F2A93B);transform:scaleX(0);transform-origin:right;transition:transform 2.6s ease}
+.resp.go .rbar i{transform:scaleX(1)}
+@media(max-width:760px){.stages{grid-template-columns:minmax(0,1fr);gap:0}
+ .stages li{flex-direction:row;align-items:flex-start;text-align:start;gap:14px;padding-bottom:18px}
+ .stc{top:58px;inset-inline-start:25px;width:4px;height:calc(100% - 62px)}
+ .stc i{transform:scaleY(0);transform-origin:top}.stages li.flow .stc i{transform:scaleY(1)}
+ .stc::after{inset-inline-end:auto;inset-inline-start:-5px;top:auto;bottom:-8px;border:7px solid transparent;border-bottom:0;border-top:9px solid #d5e8f2}
+ .stages li.flow .stc::after{border-top-color:#0F6F8C;border-inline-start-color:transparent}
+ .stn{flex:none}.stb{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.stn,.stb,.stc i,.rbar i{transition:none}}
 /* day */
 .day{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:800px){.day{grid-template-columns:minmax(0,1fr)}}
@@ -187,8 +206,8 @@ details .wday{background:var(--bg);border:1px solid var(--line)}
 .armybg{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:clamp(180px,24vw,300px) clamp(22px,3.5vw,40px) clamp(28px,4vw,48px);color:#fff;background:#0F2B52}
 .armybg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,43,82,0) 0%,rgba(15,43,82,0) 30%,rgba(15,43,82,.55) 70%,rgba(15,43,82,.7))}
 .armybg .bgvid{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;z-index:-2;filter:saturate(1.1)}
-.armybg .armyfeat{color:#14223b;gap:16px}.armybg .armyfeat li{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.armybg h3,.armybg .armylead{text-shadow:0 2px 12px rgba(0,0,0,.45)}.armybg .armyph{gap:12px;height:280px}
+.armybg .armyfeat{color:#14223b;gap:10px;max-width:520px}.armybg .armyfeat li{padding:9px 11px;gap:9px;border-radius:12px}.armybg .armyfeat .ico{width:32px;height:32px}.armybg .armyfeat .ico svg{width:17px;height:17px}.armybg .armyfeat b{font-size:14px}.armybg .armyfeat span{font-size:12.5px;line-height:1.35}.armybg .armyfeat li{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.armybg h3,.armybg .armylead{text-shadow:0 2px 12px rgba(0,0,0,.45)}.armybg .armyph{gap:10px;height:230px;max-width:420px;margin-inline-start:auto}
 .armybg h3{color:#fff}.armybg .armylead{color:rgba(255,255,255,.9)}
 @media(prefers-reduced-motion:reduce){.armybg .bgvid{display:none}}
 .k-fit{background:#C9563C;color:#fff}
@@ -574,7 +593,12 @@ const SITE = {
     ["חיבור לעצמי","חוזקות, כתיבה, התבוננות וחיזוק פיזי.","self"],
     ["חיבור לה'","לימוד בגובה העיניים, אמונה, התבודדות ושמחה.","book"],
     ["חיבור לכלל","הכנה לשירות, עין טובה, אחריות על המכינה והתנדבות.","people"]],
-  stages: [["הסתגלות","עד שבועיים אחרי החגים"],["למידה","עד חודש אחרי חנוכה"],["הפנמה","עד פסח"],["יישום","עד סוף השנה"]],
+  stages: [
+    ["הסתגלות","מתחילת השנה עד שבועיים אחרי החגים","מכירים את המקום, את הצוות ואת החבר'ה, ונכנסים לסדר היום ולמסגרת.","הצוות מוביל"],
+    ["למידה","עד חודש אחרי חנוכה","לומדים לעומק בבית המדרש ובסדנאות, ומתחילים לקחת אחריות בוועדות.","הצוות מלמד ומלווה"],
+    ["הפנמה","עד פסח","מה שלמדנו הופך לשלנו. החניכים מובילים יותר, ולוקחים על עצמם תחומים.","הצוות חונך"],
+    ["יישום","עד סוף השנה","מיישמים את הדרך בעצמנו, לקראת הגיוס והחיים שאחרי המכינה.","הצוות מייעץ"]
+  ],
   week: [
     ["יום א׳",[["07:30","חזרה מהבית"],["13:30","איסוף והתארגנות"],["15:00","נחיתה רכה בחדר האוכל"],["16:30","שיחת פתיחת שבוע","key"],["17:00","שיעור כללי","klali"],["18:00","אימון גופני","fit"],["20:00","ערבית"],["20:30","ארוחת ערב"],["21:00","פעילות ערב","sadna"]]],
     ["יום ב׳",[["07:30","השכמה"],["08:00","מפגש בוקר","key"],["08:30","תפילה"],["09:30","ארוחת בוקר"],["10:00","שיעורי קודש","kodesh"],["13:30","מנחה"],["14:00","ארוחת צהריים"],["15:00","שיעור כללי","klali"],["16:30","שיעור כללי","klali"],["17:30","סדנה","sadna"],["19:30","ערבית"],["20:00","פעילות ערב","sadna"],["21:00","ארוחת ערב"],["21:30","זמן חופשי"]]],
@@ -695,7 +719,8 @@ const $ = id => document.getElementById(id);
 document.querySelectorAll('.regLink,#regTop').forEach(a => { a.href = SITE.regUrl; a.target = "_blank"; a.rel = "noopener"; });
 $('facts').innerHTML = SITE.facts.map(([n,t]) => `<div><b class="cnt" data-n="${esc(n)}">${esc(n)}</b>${esc(t)}</div>`).join('');
 $('zikot').innerHTML = SITE.zikot.map(([h,p,i]) => `<div class="card">${ico(i)}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
-$('stages').innerHTML = SITE.stages.map(([b,s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+$('stages').innerHTML = SITE.stages.map(([b,t,d,r],i) => `<li><span class="stn" aria-hidden="true">${['א','ב','ג','ד'][i]}</span>${i < SITE.stages.length-1 ? '<span class="stc" aria-hidden="true"><i></i></span>' : ''}<div class="stb"><small>שלב ${['א׳','ב׳','ג׳','ד׳'][i]} · ${esc(t)}</small><b>${esc(b)}</b><p>${esc(d)}</p><em>${esc(r)}</em></div></li>`).join('') ;
+$('stages').insertAdjacentHTML('afterend', '<div class="resp" aria-label="האחריות עוברת בהדרגה מהצוות לחניכים"><span>הצוות מוביל</span><div class="rbar"><i></i></div><span>החניכים מובילים</span></div>');
 const weekHTML = () => `<ul class="legend" aria-label="מקרא"><li><i class="k-key"></i>מפגש בוקר</li><li><i class="k-kodesh"></i>שיעור קודש</li><li><i class="k-klali"></i>שיעור כללי</li><li><i class="k-sadna"></i>סדנה</li><li><i class="k-vol"></i>התנדבות</li><li><i class="k-fit"></i>אימון גופני</li><li><i class="k-base"></i>תפילות, ארוחות ושגרה</li></ul><div class="week scroll" tabindex="0" aria-label="לו״ז שבועי לדוגמה">${SITE.week.map(([d,items]) => `<div class="wday"><h4>${esc(d)}</h4><ol>${items.map(([t,w,k]) => `<li class="k-${esc(k||'base')}"><time>${esc(t)}</time><span>${esc(w)}</span></li>`).join('')}</ol></div>`).join('')}</div><p class="note">שבוע רגיל. בשבועות המיוחדים הלו״ז משתנה.</p>`;
 const STG = {"א׳":"s1","ב׳":"s2","ג׳":"s3","ד׳":"s4"};
 const yearHTML = () => `<ul class="legend" aria-label="מקרא"><li><i class="y-sp"></i>שבוע מיוחד או טיול</li><li><i class="y-ev"></i>אירוע, טקס או שבת</li><li><i class="y-hol"></i>חופשה</li></ul><ol class="stagebar" aria-label="שלבי השנה"><li class="s1">שלב א׳ · הסתגלות</li><li class="s2">שלב ב׳ · למידה</li><li class="s3">שלב ג׳ · הפנמה</li><li class="s4">שלב ד׳ · יישום</li></ol><div class="year">${SITE.year.map(([m,st,ev]) => `<div class="ymon ${STG[st]||''}"><h4>${esc(m)}${st?`<span>שלב ${esc(st)}</span>`:''}</h4><ul>${ev.map(([t,k]) => `<li class="y-${esc(k)}">${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`;
@@ -763,6 +788,7 @@ $('partBtn').href = SITE.donateUrl;
   once($('facts'), () => document.querySelectorAll('#facts .cnt').forEach(b => { const raw = b.dataset.n, n = parseInt(raw, 10), suf = raw.replace(/^[0-9]+/, ''); if (rm || !n) return; const t0 = performance.now(), dur = 1400; const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(n * e) + suf; if (k < 1) requestAnimationFrame(tick); }; b.textContent = '0' + suf; requestAnimationFrame(tick); }));
   once($('steps'), () => document.querySelectorAll('#steps li').forEach((li,i) => setTimeout(() => li.classList.add('lit'), rm ? 0 : 350 * i)), .3);
   once($('trail'), () => $('trail').classList.add('go'), .1);
+  once($('stages'), () => { const li = [...document.querySelectorAll('#stages li')]; const d = rm ? 0 : 900; li.forEach((x,i) => { setTimeout(() => x.classList.add('lit'), d * i); setTimeout(() => x.classList.add('flow'), d * i + (rm ? 0 : 350)); }); const r = document.querySelector('.resp'); if (r) setTimeout(() => r.classList.add('go'), rm ? 0 : 200); }, .25);
 }
 $('weekLink').addEventListener('click', () => { const d = [...document.querySelectorAll('#faqList details')].find(x => x.querySelector('summary').textContent.includes('שבוע')); if (d) d.open = true; });
 const btn = $('menuBtn'), nav = $('mainNav');
