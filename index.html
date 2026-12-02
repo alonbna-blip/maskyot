@@ -73,6 +73,15 @@ nav a:hover{color:var(--sky)}
 /* how */
 .featband{background:var(--navy);color:#fff;padding:clamp(32px,5vw,56px) max(5vw,16px)}
 .feat{display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,36px);max-width:860px;margin:0 auto}
+.fv{position:relative;flex:0 0 auto;line-height:0}
+.spin{position:absolute;inset:0;margin:auto;width:128px;height:128px;border:0;padding:0;background:rgba(15,43,82,.5);backdrop-filter:blur(2px);cursor:pointer;color:#fff;border-radius:50%}
+.spin .ring{position:absolute;inset:0;width:100%;height:100%;animation:spinr 12s linear infinite}
+.spin text{font:700 13px Heebo,sans-serif;fill:#fff;letter-spacing:1.6px;}
+.spin .pl{position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s}
+.spin .pl svg{width:28px;height:28px;fill:#0F2B52;margin-inline-start:4px}
+.spin:hover .pl{transform:scale(1.08)}.spin:focus-visible{outline:3px solid #F2A93B;outline-offset:4px}
+@keyframes spinr{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin .ring{animation:none}}
 .feat video{flex:0 0 auto;width:clamp(200px,24vw,280px);aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.45)}
 .ftext{flex:0 1 440px}
 .ftext h2{color:#fff;font-size:clamp(30px,4vw,46px)}
@@ -364,7 +373,13 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:spac
 
 <section class="featband" aria-labelledby="featT">
   <div class="feat">
-    <video src="vid/v5.mp4" poster="vid/p5.jpg" controls playsinline preload="metadata" aria-label="סרטון: מה אני יודע על עצמי?"></video>
+    <div class="fv">
+      <video id="featVid" src="vid/v5.mp4" poster="vid/p5.jpg" playsinline preload="metadata" aria-label="סרטון: מה אני יודע על עצמי?"></video>
+      <button class="spin" id="featPlay" type="button" aria-label="לצפייה בסרטון">
+        <svg class="ring" viewBox="0 0 120 120" direction="ltr" aria-hidden="true"><defs><path id="spinPath" d="M60 60 m-45 0 a45 45 0 1 1 90 0 a45 45 0 1 1 -90 0"/></defs><text direction="ltr"><textPath href="#spinPath">לחצו כאן ולצפו • לחצו כאן ולצפו •</textPath></text></svg>
+        <span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
     <div class="ftext">
       <p class="kick">סרטון קצר מהמכינה</p>
       <h2 id="featT">מה אני יודע על עצמי?</h2>
@@ -677,6 +692,9 @@ $('faqList').innerHTML = SITE.faq.map(([q,a,l]) => `<details><summary>${esc(q)}<
 
 $('partBtn').href = SITE.donateUrl;
 
+{ const v = $('featVid'), pb = $('featPlay');
+  pb.addEventListener('click', () => { pb.hidden = true; v.controls = true; const r = v.play(); if (r && r.catch) r.catch(() => {}); });
+  v.addEventListener('ended', () => { v.controls = false; pb.hidden = false; }); }
 const btn = $('menuBtn'), nav = $('mainNav');
 btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
 nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
