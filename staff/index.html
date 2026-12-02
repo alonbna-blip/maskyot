@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>דיווח צוות – משכיות</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly field tool for a small staff; IDEA: a pocket report card pinned in the WhatsApp group; PICTURE: the phone screen itself; COLOUR: mechina navy, sky blue, warm amber accent; LAYOUT: phone frame + owner view side by side, stacking on phones */
+:root{color-scheme:only light;--navy:#0F2B52;--sky:#0F6F8C;--sky2:#4FB6D6;--amber:#F2A93B;--bg:#EEF5F9;--ink:#1d2b3a;--muted:#5d6f80;--line:#d9e6ee;--ok:#2E8B57;--bad:#C9563C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:20px max(5vw,16px)}
+header h1{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.1}
+header p{margin:4px 0 0;opacity:.85}
+.note{background:#FFF4DE;border:1px solid #F2D49B;color:#6b4a00;border-radius:12px;padding:8px 12px;font-size:14px;margin:14px max(5vw,16px) 0}
+main{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;padding:22px max(5vw,16px) 40px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:20px;margin:0 0 10px;color:var(--navy)}
+.phone{background:#fff;border-radius:34px;border:10px solid #10233f;box-shadow:0 20px 50px rgba(15,43,82,.25);overflow:hidden;max-width:400px;margin-inline:auto;width:100%}
+.ph-top{background:var(--sky);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.ph-top b{font-size:18px}.ph-top button{margin-inline-start:auto;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.screen{padding:16px;min-height:560px}
+.lbl{font-weight:700;margin:10px 0 6px;color:var(--navy)}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{border-color:var(--sky);background:#E6F3F8;color:var(--sky)}
+.big{display:grid;gap:12px;margin-top:16px}
+.bigbtn{display:flex;align-items:center;gap:14px;text-align:start;border:0;border-radius:20px;padding:18px;font:inherit;cursor:pointer;color:#fff;min-height:88px}
+.bigbtn span{font-size:34px}.bigbtn b{display:block;font-size:20px}.bigbtn small{opacity:.9}
+.b1{background:linear-gradient(135deg,#0F6F8C,#1590B0)}.b2{background:linear-gradient(135deg,#0F2B52,#203A8C)}
+.bigbtn:disabled{opacity:.45;cursor:not-allowed}
+.hint{color:var(--muted);font-size:14px;margin-top:10px}
+.list{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.list li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:6px 10px}
+.list li b{flex:1}
+.st{border:0;border-radius:10px;padding:6px 10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;min-width:74px}
+.st.in{background:#E3F4EA;color:var(--ok)}.st.out{background:#FBE6E1;color:var(--bad)}
+select,input[type=date]{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;min-height:44px}
+.reason{display:none;font-size:14px;width:auto;padding:4px 6px;min-height:36px}
+li.absent .reason{display:block}
+.send{width:100%;margin-top:14px;border:0;border-radius:16px;background:var(--amber);color:var(--navy);font:inherit;font-weight:800;font-size:18px;padding:14px;cursor:pointer;min-height:52px}
+.done{text-align:center;padding-top:60px}.done span{font-size:64px;display:block}.done b{font-size:22px;display:block;margin:8px 0}
+.types{display:grid;gap:8px}
+.types label{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;font-weight:700}
+.types input{width:20px;height:20px}
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kidbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer;text-align:start;min-height:64px}
+.kidbtn b{font-size:16px}.kidbtn small{color:var(--muted)}
+.dots{display:flex;gap:3px}.dots i{width:14px;height:6px;border-radius:3px;background:#dde7ee}.dots i.on{background:var(--ok)}
+.linkbtn{border:0;background:none;color:var(--sky);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.types label.lt{flex-wrap:wrap}.types label.lt small{width:100%;margin-inline-start:30px;font-weight:700;color:var(--muted)}.types label.lt small.late{color:#B5651D}.types label.lt small.open{color:var(--sky)}
+.opn{color:var(--sky);font-weight:700}
+.types label.dis{opacity:.55;cursor:not-allowed;background:#f3f6f8;flex-wrap:wrap}.types label.dis small{width:100%;margin-inline-start:30px;color:var(--ok);font-weight:700}
+.types label:has(input:checked){border-color:var(--sky);background:#E6F3F8}
+.panel{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(15,40,70,.07);margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--bg);border-radius:14px;padding:10px 12px}.kpi b{display:block;font-size:26px;color:var(--navy);line-height:1.1}.kpi span{font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:start}
+th{color:var(--muted);font-weight:700;font-size:13px}
+.ok{color:var(--ok);font-weight:800}.late{color:#fff;background:var(--bad);border-radius:8px;padding:2px 8px;font-weight:700}.wait{color:#9aaab8}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:8px}
+.att td.a{color:var(--bad);font-weight:800}.att td.p{color:var(--ok)}
+.empty{color:var(--muted);font-size:14px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+.gate{max-width:420px;margin:40px auto;background:#fff;border-radius:22px;padding:24px;box-shadow:0 6px 24px rgba(15,40,70,.08);text-align:center}
+.gate input{width:100%;font:inherit;font-size:22px;letter-spacing:8px;text-align:center;padding:12px;border:2px solid var(--line);border-radius:14px;margin:12px 0}
+.err{color:var(--bad);font-weight:700;min-height:1.5em}
+.solo{max-width:440px;margin:18px auto;padding:0 12px}
+.solo .phone{border:0;border-radius:24px;box-shadow:0 6px 24px rgba(15,40,70,.1)}
+.adm{padding:0 max(5vw,16px) 40px}
+.busy{opacity:.6;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>דיווח צוות · משכיות</h1>
+  <p id="sub">נוכחות ושיחות שבוצעו</p>
+</header>
+<div id="gate" class="gate">
+  <p style="font-size:44px;margin:0" aria-hidden="true">🔒</p>
+  <p><b>קוד צוות</b></p>
+  <input id="pin" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="קוד צוות">
+  <button type="button" class="send" id="pinGo">כניסה</button>
+  <p class="err" id="pinErr" role="alert"></p>
+</div>
+<div id="app" hidden>
+  <div class="solo"><div class="phone"><div class="ph-top"><b>דיווח צוות</b><button id="homeBtn" type="button" hidden>חזרה</button></div><div class="screen" id="screen"></div></div></div>
+  <section class="adm" id="adm" hidden aria-labelledby="admT">
+    <h2 id="admT">תצוגת מנהל</h2>
+    <div class="panel"><h2>שיחות חניכה: מה בוצע</h2><div class="kpis" id="talkKpis"></div><div class="scroll"><table id="talkTable"></table></div>
+      <div class="leg"><span><span class="ok">✓</span> בוצע (תאריך ומי)</span><span><span class="opn">פתוח</span> בזמן, עוד לא בוצע</span><span><span class="late">⏰ באיחור</span> המועד עבר, עוד אפשר להשלים</span><span><span class="wait">·</span> עוד לא הגיע הזמן</span></div>
+      <p class="hint">תיקון טעות: מוחקים את השורה בגיליון, בלשונית "שיחות".</p></div>
+    <div class="panel"><h2>נוכחות: שלושת השבועות האחרונים</h2><div class="scroll"><table class="att" id="attTable"></table></div><p class="empty" id="attEmpty">עוד לא נשלח דוח נוכחות.</p></div>
+  </section>
+</div>
+<script>
+{
+const API = 'SCRIPT_URL_HERE';
+const TALKS = [['פתיחה','שיחת פתיחה','08-01','09-30'],['יעדים','שיחת יעדים','10-01','12-31'],['לו"ז','בניית לו"ז','10-01','01-31'],['חתך','שיחת חתך','11-01','02-28'],['סיכום','שיחת סיכום','04-01','06-30']];
+const MON = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const iso = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
+const heb = s => s ? s.split('-').reverse().slice(0,2).join('.') : '';
+const today = new Date(), now = iso(today);
+const yStart = today.getMonth() >= 7 ? today.getFullYear() : today.getFullYear() - 1; // שנת מכינה מתחילה באוגוסט
+const full = md => (+md.slice(0,2) >= 8 ? yStart : yStart + 1) + '-' + md;
+const mon = md => MON[+md.slice(0,2)-1];
+const stateOf = t => now > full(TALKS[t][3]) ? 'late' : now < full(TALKS[t][2]) ? 'soon' : 'open';
+const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch(_) { return ''; } }, set: (k,v) => { try { localStorage.setItem(k,v); } catch(_) {} } };
+let pin = store.get('staffPin'), me = store.get('staffMe'), view = 'home', kid = '', absent = {}, S = {kids:[],staff:[],talks:[],att:[]}, msg = '';
+const doneOf = (k,t) => S.talks.find(x => x.k === k && x.t === TALKS[t][1]);
+const api = async (body) => {
+  const r = body ? await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({...body, pin})}) : await fetch(API + '?pin=' + encodeURIComponent(pin));
+  return r.json();
+};
+const load = async () => {
+  $('pinErr').textContent = '';
+  try { const j = await api(); if (!j.ok) { $('pinErr').textContent = 'הקוד לא נכון'; $('gate').hidden = false; $('app').hidden = true; return; }
+    S = {att:[], ...j}; store.set('staffPin', pin); $('gate').hidden = true; $('app').hidden = false; $('adm').hidden = !j.admin; if (S.staff.indexOf(me) < 0) me = ''; render();
+  } catch(_) { $('pinErr').textContent = 'אין חיבור. נסו שוב בעוד רגע.'; }
+};
+const send = async (body, okMsg) => {
+  $('screen').classList.add('busy');
+  try { const j = await api(body); $('screen').classList.remove('busy');
+    if (!j.ok) { alertBox(j.error === 'dup' ? 'השיחה הזו כבר דווחה.' : 'לא נשמר. נסו שוב.'); return; }
+    S = {att:[], ...j}; view = 'done'; msg = okMsg; render();
+  } catch(_) { $('screen').classList.remove('busy'); alertBox('אין חיבור. הדיווח לא נשמר, נסו שוב.'); }
+};
+const alertBox = t => { const p = document.createElement('p'); p.className = 'err'; p.setAttribute('role','alert'); p.textContent = t; $('screen').prepend(p); };
+const render = () => {
+  $('homeBtn').hidden = view === 'home';
+  const sc = $('screen');
+  if (view === 'home') {
+    sc.innerHTML = `<p class="lbl">מי מדווח?</p><div class="who">${S.staff.map(s => `<button type="button" class="chip" data-me="${esc(s)}" aria-pressed="${s===me}">${esc(s)}</button>`).join('')}</div>
+    <div class="big"><button type="button" class="bigbtn b1" data-go="att" ${me?'':'disabled'}><span aria-hidden="true">🌙</span><div><b>דוח נוכחות</b><small>משמרת ערב · חצי דקה</small></div></button>
+    <button type="button" class="bigbtn b2" data-go="talk" ${me?'':'disabled'}><span aria-hidden="true">💬</span><div><b>שיחה שבוצעה</b><small>רק "בוצע", בלי תוכן</small></div></button></div>
+    <p class="hint">${me?`שלום ${esc(me)} 👋 מה מדווחים?`:'בחרו את השם שלכם. הטלפון יזכור אותו בפעם הבאה.'}</p>`;
+  } else if (view === 'att') {
+    sc.innerHTML = S.kids.length ? `<p class="lbl">ערב ${heb(now)} · כולם מסומנים כנוכחים</p><p class="hint" style="margin-top:0">לחצו רק על מי שחסר.</p><ul class="list">${S.kids.map((k,i) => `<li class="${absent[k]!==undefined?'absent':''}"><b>${esc(k)}</b><select class="reason" data-r="${i}" aria-label="סיבה"><option>בבית</option><option>מחלה</option><option>באישור</option><option>לא ידוע</option></select><button type="button" class="st ${absent[k]!==undefined?'out':'in'}" data-t="${i}">${absent[k]!==undefined?'חסר':'נמצא ✓'}</button></li>`).join('')}</ul><button type="button" class="send" id="sendAtt">שליחת הדוח</button>` : '<p class="hint">רשימת החניכים עוד ריקה. אלון ימלא אותה בגיליון.</p>';
+    sc.querySelectorAll('.reason').forEach(s => { const k = S.kids[+s.dataset.r]; if (absent[k]) s.value = absent[k]; });
+  } else if (view === 'talk') {
+    if (!kid) { sc.innerHTML = `<p class="lbl">1. עם מי הייתה השיחה?</p><div class="kids">${S.kids.map((k,i) => { const n = TALKS.filter((_,t) => doneOf(k,t)).length, late = TALKS.some((_,t) => stateOf(t)==='late' && !doneOf(k,t)); return `<button type="button" class="kidbtn" data-kid="${i}"><b>${esc(k)}</b><small>${n}/${TALKS.length} שיחות${late?' · <span style="color:#B5651D;font-weight:700">⏰ באיחור</span>':''}</small><span class="dots" aria-hidden="true">${TALKS.map((_,t) => `<i class="${doneOf(k,t)?'on':''}"></i>`).join('')}</span></button>`; }).join('')}</div>`; }
+    else { const first = TALKS.findIndex((_,t) => !doneOf(kid,t));
+      sc.innerHTML = `<p class="lbl">${esc(kid)} · <button type="button" class="linkbtn" data-kid="-1">החלפת חניך</button></p><p class="lbl">2. איזו שיחה עשית?</p><div class="types">${TALKS.map(([,n,a,b],i) => { const d = doneOf(kid,i); const st = stateOf(i); return d ? `<label class="dis"><input type="radio" name="tt" disabled>${esc(n)}<small>✓ בוצעה ${heb(d.d)} · ${esc(d.s)}</small></label>` : `<label class="lt"><input type="radio" name="tt" value="${i}" ${i===first?'checked':''}>${esc(n)}<small class="${st}">${st==='late' ? `⏰ באיחור (היה עד סוף ${mon(b)}), עוד אפשר להשלים` : st==='open' ? `פתוח עכשיו · עד סוף ${mon(b)}` : `בין ${mon(a)} ל${mon(b)}`}</small></label>`; }).join('')}</div>
+      ${first < 0 ? '<p class="hint">כל השיחות עם החניך הזה כבר בוצעו 🎉</p>' : `<p class="lbl">3. מתי?</p><input type="date" id="td" value="${now}" max="${now}"><button type="button" class="send" id="sendTalk">דיווח: השיחה בוצעה</button>`}`; }
+  } else {
+    sc.innerHTML = `<div class="done"><span aria-hidden="true">✅</span><b>נשמר, תודה ${esc(me)}!</b><p class="hint">${esc(msg)}</p><button type="button" class="send" data-go="home">דיווח נוסף</button></div>`;
+  }
+  if (!$('adm').hidden) renderOwner();
+};
+const renderOwner = () => {
+  let ok = 0, late = 0;
+  $('talkTable').innerHTML = `<thead><tr><th>חניך</th>${TALKS.map(([s,,a,b]) => `<th>${esc(s)}<br><small>${mon(a)}–${mon(b)}</small></th>`).join('')}</tr></thead><tbody>${S.kids.map(k => `<tr><td>${esc(k)}</td>${TALKS.map((_,ti) => { const d = doneOf(k,ti); if (d) { ok++; return `<td><span class="ok">✓</span> ${heb(d.d)} · ${esc(d.s)}</td>`; } const st = stateOf(ti); if (st==='open') return `<td class="opn">פתוח</td>`; if (st==='late') { late++; return `<td><span class="late">⏰ באיחור</span></td>`; } return `<td class="wait">·</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  const by = S.staff.map(s => [s, S.talks.filter(x => x.s===s).length]).sort((a,b) => b[1]-a[1]);
+  $('talkKpis').innerHTML = `<div class="kpi"><b>${ok}</b><span>שיחות שדווחו</span></div><div class="kpi"><b style="color:var(--bad)">${late}</b><span>באיחור</span></div><div class="kpi"><b>${by.length && by[0][1] ? esc(by[0][0]) : '–'}</b><span>הכי הרבה דיווחים</span></div>`;
+  const days = [...new Set((S.att||[]).map(a => a.d))].sort();
+  $('attEmpty').hidden = days.length > 0;
+  $('attTable').innerHTML = days.length ? `<thead><tr><th>חניך</th>${days.map(d => `<th>${heb(d)}<br><small>${esc((S.att.find(a => a.d===d)||{}).s||'')}</small></th>`).join('')}</tr></thead><tbody>${S.kids.map(k => `<tr><td>${esc(k)}</td>${days.map(d => { const a = S.att.filter(x => x.d===d && x.k===k).pop(); return !a ? '<td class="wait">·</td>' : a.st === 'חסר' ? `<td class="a">✗ ${esc(a.why)}</td>` : '<td class="p">✓</td>'; }).join('')}</tr>`).join('')}</tbody>` : '';
+};
+$('screen').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.me) { me = b.dataset.me; store.set('staffMe', me); render(); return; }
+  if (b.dataset.kid !== undefined) { kid = b.dataset.kid === '-1' ? '' : S.kids[+b.dataset.kid]; render(); return; }
+  if (b.dataset.go) { view = b.dataset.go; absent = {}; kid = ''; render(); return; }
+  if (b.dataset.t !== undefined) { const k = S.kids[+b.dataset.t]; if (absent[k] !== undefined) delete absent[k]; else absent[k] = 'בבית'; render(); return; }
+  if (b.id === 'sendAtt') { send({type:'att', me, date: now, list: S.kids.map(k => ({k, in: absent[k] === undefined, why: absent[k] || ''}))}, `דוח נוכחות · ${Object.keys(absent).length} חסרים`); return; }
+  if (b.id === 'sendTalk') { const t = +document.querySelector('input[name=tt]:checked').value; send({type:'talk', me, kid, talk: TALKS[t][1], date: $('td').value || now}, `${TALKS[t][1]} · ${kid}`); kid = ''; return; }
+});
+$('screen').addEventListener('change', e => { if (e.target.dataset.r !== undefined) absent[S.kids[+e.target.dataset.r]] = e.target.value; });
+$('homeBtn').addEventListener('click', () => { view = 'home'; kid = ''; render(); });
+$('pinGo').addEventListener('click', () => { pin = $('pin').value.trim(); load(); });
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') { pin = $('pin').value.trim(); load(); } });
+if (pin) { $('gate').hidden = true; load(); }
+}
+</script>
+</body>
+</html>
