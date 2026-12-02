@@ -184,10 +184,11 @@ details .wday{background:var(--bg);border:1px solid var(--line)}
 .plogos{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
 .plogos li{background:#fff;border-radius:12px;padding:8px 14px;display:flex;align-items:center}
 .plogos img{height:44px;width:auto;display:block}
-.armybg{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:clamp(22px,3.5vw,40px);color:#fff;background:#0F2B52}
-.armybg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(15,43,82,.72),rgba(15,43,82,.38))}
-.armybg .bgvid{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;z-index:-2;filter:blur(6px) saturate(1.1);transform:scale(1.05)}
-.armybg .armyfeat{color:#14223b}.armybg .armyfeat li{background:rgba(255,255,255,.95)}
+.armybg{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:clamp(70px,9vw,120px) clamp(22px,3.5vw,40px) clamp(40px,5vw,64px);color:#fff;background:#0F2B52}
+.armybg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,43,82,.1),rgba(15,43,82,.45) 60%,rgba(15,43,82,.6))}
+.armybg .bgvid{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;z-index:-2;filter:blur(1.5px) saturate(1.1);transform:scale(1.02)}
+.armybg .armyfeat{color:#14223b;gap:16px}.armybg .armyfeat li{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.armybg h3,.armybg .armylead{text-shadow:0 2px 12px rgba(0,0,0,.45)}.armybg .armyph{gap:16px}
 .armybg h3{color:#fff}.armybg .armylead{color:rgba(255,255,255,.9)}
 @media(prefers-reduced-motion:reduce){.armybg .bgvid{display:none}}
 .k-fit{background:#C9563C;color:#fff}
@@ -283,6 +284,18 @@ blockquote footer{color:var(--muted);font-size:15px}
 .post{background:var(--bg);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .post video,.post img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#0c1a33}
 .post .pb{padding:18px 20px 22px}
+.pvid{position:relative;display:block;width:100%;aspect-ratio:4/5;background:radial-gradient(circle at 50% 40%,#1590B0,#0F2B52 75%)}
+.pvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.plink{display:flex;align-items:center;justify-content:center}.plink .pl{width:70px;height:70px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}.plink svg{width:32px;height:32px;fill:#0F2B52;margin-inline-start:5px}
+.post.pin{box-shadow:0 0 0 3px #F2A93B}
+.rotdots{grid-column:1/-1;display:flex;justify-content:center;gap:6px}.rotdots i{width:8px;height:8px;border-radius:50%;background:#c4d6e4}.rotdots i.on{background:#0F6F8C;width:20px;border-radius:4px}
+.post{transition:opacity .35s ease,transform .35s ease}.post.fadeout{opacity:0;transform:translateY(8px)}.post.fadein{animation:fin .4s ease}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.pcard img{transition:transform .6s ease}.pcard:hover img{transform:scale(1.07)}
+.sn{transition:background .5s ease,transform .5s ease,box-shadow .5s ease}.steps li.lit .sn{background:#4FB6D6;color:#0F2B52;transform:scale(1.08);box-shadow:0 0 0 6px rgba(79,182,214,.18)}
+.trail .walk{stroke-dasharray:1;stroke-dashoffset:1}.trail.go .walk{transition:stroke-dashoffset 2.6s ease-in-out;stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.trail .walk{stroke-dashoffset:0}.pcard img,.post{transition:none}}
 .post .meta{font-size:14px;color:var(--muted);margin:0 0 6px}
 .post .cat{color:var(--sky);font-weight:700}
 .post p{margin:0 0 10px;color:var(--muted)}
@@ -354,7 +367,6 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:spac
     <nav id="mainNav" aria-label="ניווט ראשי">
       <ul>
         <li><a href="#how">איך זה עובד</a></li>
-        <li><a href="#dvar">דבר תורה</a></li>
         <li><a href="#day">יום במכינה</a></li>
         <li><a href="#voices">חניכים מספרים</a></li>
         <li><a href="#gallery">גלריה</a></li>
@@ -387,7 +399,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:spac
    </div>
   </div>
 </section>
-<div class="trail" aria-hidden="true"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0 30 C 200 10, 320 44, 520 24 S 900 8, 1200 28" fill="none" stroke="#4FB3D9" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/></svg></div>
+<div class="trail" id="trail" aria-hidden="true"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><defs><mask id="trailMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="46"><path class="walk" pathLength="1" d="M1200 28 C 900 8, 900 8, 520 24 S 200 10, 0 30" fill="none" stroke="#fff" stroke-width="60"/></mask></defs><path mask="url(#trailMask)" d="M0 30 C 200 10, 320 44, 520 24 S 900 8, 1200 28" fill="none" stroke="#4FB3D9" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/></svg></div>
 
 <section class="featband" aria-labelledby="featT">
   <div class="feat">
@@ -416,12 +428,6 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:spac
     <div class="suit"><h3>החליפה האישית</h3><p style="margin:0;color:var(--muted)">האיזון בין שני הצירים מותאם לכל חניך: שיחת פתיחה ואמנה אישית, שיחות לאורך השנה ושיחת סיכום.</p></div>
     <h3 style="margin-top:40px">ארבעה שלבים בשנה</h3>
     <ol class="stages" id="stages"></ol>
-  </div>
-</section>
-
-<section class="band dvar" id="dvar" aria-labelledby="dvarT">
-  <div class="wrap">
-    <article class="dvarcard" id="dvarCard"></article>
   </div>
 </section>
 
@@ -564,7 +570,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:spac
 /* ===== תוכן האתר: לעדכון, משנים רק כאן ===== */
 const SITE = {
   regUrl: "https://forms.gle/t4spX43jLGzmJjD9A",
-  facts: [["24","שנות מכינה"],["4","שלבים בשנה"],["3","זיקות: לעצמי, לה' ולכלל"]],
+  facts: [["24","שנות מכינה"],["500+","בוגרים"],["4","שלבים בשנה"],["3","זיקות: לעצמי, לה' ולכלל"]],
   zikot: [
     ["חיבור לעצמי","חוזקות, כתיבה, התבוננות וחיזוק פיזי.","self"],
     ["חיבור לה'","לימוד בגובה העיניים, אמונה, התבודדות ושמחה.","book"],
@@ -688,15 +694,17 @@ const ico = k => `<div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">$
 const $ = id => document.getElementById(id);
 
 document.querySelectorAll('.regLink,#regTop').forEach(a => { a.href = SITE.regUrl; a.target = "_blank"; a.rel = "noopener"; });
-$('facts').innerHTML = SITE.facts.map(([n,t]) => `<div><b>${esc(n)}</b>${esc(t)}</div>`).join('');
+$('facts').innerHTML = SITE.facts.map(([n,t]) => `<div><b class="cnt" data-n="${esc(n)}">${esc(n)}</b>${esc(t)}</div>`).join('');
 $('zikot').innerHTML = SITE.zikot.map(([h,p,i]) => `<div class="card">${ico(i)}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
 $('stages').innerHTML = SITE.stages.map(([b,s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
 const weekHTML = () => `<ul class="legend" aria-label="מקרא"><li><i class="k-key"></i>מפגש בוקר</li><li><i class="k-kodesh"></i>שיעור קודש</li><li><i class="k-klali"></i>שיעור כללי</li><li><i class="k-sadna"></i>סדנה</li><li><i class="k-vol"></i>התנדבות</li><li><i class="k-fit"></i>אימון גופני</li><li><i class="k-base"></i>תפילות, ארוחות ושגרה</li></ul><div class="week scroll" tabindex="0" aria-label="לו״ז שבועי לדוגמה">${SITE.week.map(([d,items]) => `<div class="wday"><h4>${esc(d)}</h4><ol>${items.map(([t,w,k]) => `<li class="k-${esc(k||'base')}"><time>${esc(t)}</time><span>${esc(w)}</span></li>`).join('')}</ol></div>`).join('')}</div><p class="note">שבוע רגיל. בשבועות המיוחדים הלו״ז משתנה.</p>`;
 const STG = {"א׳":"s1","ב׳":"s2","ג׳":"s3","ד׳":"s4"};
 const yearHTML = () => `<ul class="legend" aria-label="מקרא"><li><i class="y-sp"></i>שבוע מיוחד או טיול</li><li><i class="y-ev"></i>אירוע, טקס או שבת</li><li><i class="y-hol"></i>חופשה</li></ul><ol class="stagebar" aria-label="שלבי השנה"><li class="s1">שלב א׳ · הסתגלות</li><li class="s2">שלב ב׳ · למידה</li><li class="s3">שלב ג׳ · הפנמה</li><li class="s4">שלב ד׳ · יישום</li></ol><div class="year">${SITE.year.map(([m,st,ev]) => `<div class="ymon ${STG[st]||''}"><h4>${esc(m)}${st?`<span>שלב ${esc(st)}</span>`:''}</h4><ul>${ev.map(([t,k]) => `<li class="y-${esc(k)}">${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>`;
 $('sched').innerHTML = SITE.week[1][1].map(([t,w,k]) => { const key = w === 'מפגש בוקר'; return `<li${key?' class="key"':''}><time>${esc(t)}</time><b>${esc(w)}${key?' <span class="tag">הלב של היום</span>':''}</b></li>`; }).join('');
-{ const d = SITE.dvar, has = d.text.trim() !== '';
-  $('dvarCard').innerHTML = `<p class="kick">דבר תורה לשבוע${d.parasha?` · פרשת ${esc(d.parasha)}`:''}</p><h2 id="dvarT">${esc(d.title || 'דבר התורה של הרב')}</h2>${d.video ? (location.hostname.endsWith('github.io') || /maskyot/.test(location.hostname) ? `<div class="dvid dframe"><iframe src="https://www.youtube-nocookie.com/embed/${esc(d.video)}" title="${esc(d.by)}: פרשת ${esc(d.parasha)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : `<a class="dvid" href="https://youtu.be/${esc(d.video)}" target="_blank" rel="noopener" aria-label="לצפייה בדבר התורה ביוטיוב: פרשת ${esc(d.parasha)}"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vt">פרשת ${esc(d.parasha)}</span><span class="vs">לצפייה ביוטיוב</span></a>`) : ''}${has ? d.text.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('') : (d.video ? '' : '<p class="ph">[טיוטה: כאן ייכנס דבר התורה של השבוע]</p>')}<p class="by">${esc(d.by)}</p>${d.url?`<a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">לקריאה המלאה</a>`:''}`; }
+const dvarPost = () => { const d = SITE.dvar; if (!d.video) return '';
+  const embed = location.hostname.endsWith('github.io') || /maskyot/.test(location.hostname);
+  const media = embed ? `<div class="pvid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(d.video)}" title="${esc(d.by)}: פרשת ${esc(d.parasha)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : `<a class="pvid plink" href="https://youtu.be/${esc(d.video)}" target="_blank" rel="noopener" aria-label="לצפייה ביוטיוב: פרשת ${esc(d.parasha)}"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>`;
+  return `<article class="post pin">${media}<div class="pb"><p class="meta"><span class="cat">דבר תורה לשבוע</span>${d.parasha?` · <span>פרשת ${esc(d.parasha)}</span>`:''}</p><h3>${esc(d.title || 'דבר התורה של הרב')}</h3><p>${esc(d.by)}</p></div></article>`; };
 $('steps').innerHTML = SITE.steps.map(([h,p,l],i) => `<li><span class="sn" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><b>${esc(h)}</b><span>${esc(p)}</span>${l==='reg'?`<a href="${esc(SITE.regUrl)}" target="_blank" rel="noopener">לטופס המתעניינים ←</a>`:''}</div></li>`).join('');
 $('life').innerHTML = SITE.life.map(([h,p,i,im]) => `<div class="card pcard">${im ? `<img src="img/${esc(im)}.jpg" alt="${esc(h)}" loading="lazy">` : `<div class="pph" aria-hidden="true">${ico(i)}</div>`}<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
 
@@ -712,24 +720,31 @@ $('reels').innerHTML = SITE.reels.map(([f,c]) => `<figure><video src="vid/${esc(
 document.querySelectorAll('#reels video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('#reels video').forEach(o => { if (o !== v) o.pause(); })));
 
 $('teamList').innerHTML = SITE.team.map(([n,r,p,img]) => { const ini = (n||'').replace(/^הרב\s+/,'').split(/\s+/).map(w => w[0]||'').join('').slice(0,2); return `<div class="card"><div class="tav">${img?`<img src="img/${esc(img)}.jpg" alt="${esc(n)}" loading="lazy">`:`<span aria-hidden="true">${esc(ini)}</span>`}</div><span class="role">${esc(r)}</span>${n?`<h3>${esc(n)}</h3>`:''}<p>${esc(p)}</p></div>`; }).join('');
-let newsCat = 'all', newsShown = 2;
+let newsCat = 'all', newsShown = 2, newsRot = 0, rotPause = false;
 const catName = c => (SITE.newsCats.find(x => x[0] === c) || ['',''])[1];
 $('newsFilters').innerHTML = SITE.newsCats.map(([k,n]) => `<button type="button" data-cat="${esc(k)}" aria-pressed="${k==='all'}">${esc(n)}</button>`).join('');
 const renderNews = () => {
   const list = SITE.news.filter(n => newsCat === 'all' || n.cat === newsCat);
-  $('newsList').innerHTML = list.slice(0, newsShown).map(n => {
+  const card = n => {
     const media = n.video ? `<video src="vid/${esc(n.video)}.mp4" poster="vid/${esc(n.video.replace('v','p'))}.jpg" controls playsinline preload="none" aria-label="${esc(n.title)}"></video>` : n.img ? `<img src="img/${esc(n.img)}.jpg" alt="" loading="lazy">` : '';
     const href = n.link === 'reg' ? SITE.regUrl : n.link;
     return `<article class="post${media?'':' nomedia'}">${media}<div class="pb"><p class="meta"><span class="cat">${esc(catName(n.cat))}</span>${n.date?` · <span>${esc(n.date)}</span>`:''}</p><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${n.link==='reg'?'להרשמה':'לפרטים'}</a>`:''}</div></article>`;
-  }).join('');
-  $('newsEmpty').hidden = list.length > 0;
-  $('newsMore').hidden = list.length <= newsShown;
+  };
+  const pin = newsCat === 'all' ? dvarPost() : '';
+  const rotating = pin && newsShown <= 2 && list.length > 1;
+  const shown = pin ? (rotating ? [list[newsRot % list.length]] : list.slice(0, newsShown)) : list.slice(0, newsShown);
+  $('newsList').innerHTML = pin + shown.map(card).join('') + (rotating ? `<div class="rotdots" aria-hidden="true">${list.map((x,i) => `<i${i === newsRot % list.length ? ' class="on"' : ''}></i>`).join('')}</div>` : '');
+  $('newsList').classList.toggle('rot', rotating);
+  $('newsEmpty').hidden = list.length > 0 || !!pin;
+  $('newsMore').hidden = list.length <= (rotating ? 1 : newsShown);
   $('newsLess').hidden = newsShown <= 2 || list.length <= 2;
 };
 $('newsFilters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; newsCat = b.dataset.cat; newsShown = 2; $('newsFilters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderNews(); });
 $('newsMore').addEventListener('click', () => { newsShown += 2; renderNews(); });
 $('newsLess').addEventListener('click', () => { newsShown = 2; renderNews(); $('news').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
 renderNews();
+{ const nl = $('newsList'); nl.addEventListener('mouseenter', () => rotPause = true); nl.addEventListener('mouseleave', () => rotPause = false); nl.addEventListener('focusin', () => rotPause = true); nl.addEventListener('focusout', () => rotPause = false);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (rotPause || !nl.classList.contains('rot') || document.hidden) return; const a = nl.querySelector('.post:not(.pin)'); if (a) { a.classList.add('fadeout'); setTimeout(() => { newsRot++; renderNews(); const b = nl.querySelector('.post:not(.pin)'); if (b) { b.classList.add('fadein'); } }, 350); } }, 6000); }
 $('faqList').innerHTML = SITE.faq.map(([q,a,l]) => `<details><summary>${esc(q)}</summary><p>${esc(a || 'התשובה תתעדכן בקרוב. בינתיים אפשר לשאול אותנו במייל או בטלפון.')}</p>${l==='reg'?`<p><a class="btn main" href="${esc(SITE.regUrl)}" target="_blank" rel="noopener">לטופס ההרשמה</a></p>`:''}${l==='week'?weekHTML():''}${l==='year'?yearHTML():''}${l==='who'?`<div class="faqvis"><span class="bigemo" aria-hidden="true">🤗</span><svg class="hug" viewBox="0 72 560 132" role="img" aria-label="איור: קבוצת חבר׳ה מחובקים בשורה"><g class="hf" style="animation-delay:0.00s"><path d="M30 200 q0-62 30-62 q30 0 30 62z" fill="#0F6F8C"/><circle cx="60" cy="112" r="22" fill="#F4C9A0"/><path d="M38 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:0.18s"><path d="M103 200 q0-62 30-62 q30 0 30 62z" fill="#F2A93B"/><circle cx="133" cy="112" r="22" fill="#F4C9A0"/><path d="M111 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:0.36s"><path d="M177 200 q0-62 30-62 q30 0 30 62z" fill="#1590B0"/><circle cx="207" cy="112" r="22" fill="#F4C9A0"/><path d="M185 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:0.54s"><path d="M250 200 q0-62 30-62 q30 0 30 62z" fill="#C9563C"/><circle cx="280" cy="112" r="22" fill="#F4C9A0"/><path d="M258 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:0.72s"><path d="M323 200 q0-62 30-62 q30 0 30 62z" fill="#203A8C"/><circle cx="353" cy="112" r="22" fill="#F4C9A0"/><path d="M331 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:0.90s"><path d="M397 200 q0-62 30-62 q30 0 30 62z" fill="#08A6C9"/><circle cx="427" cy="112" r="22" fill="#F4C9A0"/><path d="M405 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><g class="hf" style="animation-delay:1.08s"><path d="M470 200 q0-62 30-62 q30 0 30 62z" fill="#6B8F3A"/><circle cx="500" cy="112" r="22" fill="#F4C9A0"/><path d="M478 104 q22-30 44 0 q-4-24-22-24 q-18 0-22 24z" fill="#3a2a1f"/></g><path d="M32 160 Q97 146 133 156 Q170 146 207 156 Q243 146 280 156 Q317 146 353 156 Q390 146 427 156 Q463 146 500 156 L528 160" fill="none" stroke="#F4C9A0" stroke-width="11" stroke-linecap="round"/></svg><p>קבוצה קטנה, חברים לדרך, ובית שמחכה לך.</p></div>`:''}${l==='accept'?'<img class="faqimg flyer" src="img/odflyer.jpg" alt="אתם מוזמנים ליום פתוח במכינת משכיות, מכינה קדם-צבאית בבקעת הירדן" loading="lazy">':''}${l==='go'?`<div class="faqvis go"><span class="bigemo" aria-hidden="true">🚌</span><p class="gobtns"><a class="btn moovit" href="${esc(SITE.moovitUrl)}" target="_blank" rel="noopener">🚍 מסלול בתחבורה ציבורית (Moovit)</a><a class="btn wz" href="${esc(SITE.wazeUrl)}" target="_blank" rel="noopener">🚗 ניווט ב-Waze</a></p></div>`:''}${l==='vaad'?`<ul class="vaadl">${SITE.vaadot.map(([v,i,d]) => `<li>${ico(i)}<div><b>${esc(v)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul>`:''}${l==='army'?'<img class="faqimg" src="img/sand.jpg" alt="חניכים בזחילה בחול באימון כושר" loading="lazy">':''}</details>`).join('');
 { const CI = {phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>', wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/>', mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', pin:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>', bus:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 20v-3M16 20v-3"/><circle cx="8.5" cy="14" r="1"/><circle cx="15.5" cy="14" r="1"/>'};
   const url = u => u === 'WAZE' ? SITE.wazeUrl : u === 'MOOVIT' ? SITE.moovitUrl : u;
@@ -741,6 +756,16 @@ $('partBtn').href = SITE.donateUrl;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
   pb.addEventListener('click', () => { pb.hidden = true; v.loop = false; v.muted = false; v.currentTime = 0; v.controls = true; const r = v.play(); if (r && r.catch) r.catch(() => {}); });
   v.addEventListener('ended', () => { v.controls = false; v.muted = true; v.loop = true; pb.hidden = false; const r = v.play(); if (r && r.catch) r.catch(() => {}); }); }
+{ const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = 'IntersectionObserver' in window;
+  const sel = '.band h2,.band h3,.card,.zikot>*,.armyfeat li,.armyph img,.steps li,.staff li,.daypics .photo,#gal figure,#reels figure,.vaadl li,blockquote';
+  if (!rm && io) { const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ob.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll(sel).forEach((el,i) => { if (el.closest('.hero') || el.closest('details')) return; el.classList.add('rv'); el.style.transitionDelay = ((i % 4) * 80) + 'ms'; ob.observe(el); }); }
+  const once = (el, fn, th) => { if (!el) return; if (rm || !io) { fn(); return; } const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { fn(); o.disconnect(); } }, {threshold: th || .4}); o.observe(el); };
+  once($('facts'), () => document.querySelectorAll('#facts .cnt').forEach(b => { const raw = b.dataset.n, n = parseInt(raw, 10), suf = raw.replace(/^[0-9]+/, ''); if (rm || !n) return; const t0 = performance.now(), dur = 1400; const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(n * e) + suf; if (k < 1) requestAnimationFrame(tick); }; b.textContent = '0' + suf; requestAnimationFrame(tick); }));
+  once($('steps'), () => document.querySelectorAll('#steps li').forEach((li,i) => setTimeout(() => li.classList.add('lit'), rm ? 0 : 350 * i)), .3);
+  once($('trail'), () => $('trail').classList.add('go'), .1);
+}
 const btn = $('menuBtn'), nav = $('mainNav');
 btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
 nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
