@@ -172,6 +172,17 @@ details .wday{background:var(--bg);border:1px solid var(--line)}
 .morerow .more{margin:0}
 .faqimg.flyer{aspect-ratio:auto;object-fit:contain}
 .faqimg{display:block;width:100%;max-width:720px;margin:6px 0 12px;border-radius:16px;aspect-ratio:2/1;object-fit:cover}
+.join{background:var(--navy);color:#fff}
+.join h2{color:#fff}.join .lead{color:rgba(255,255,255,.85)}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;counter-reset:none}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-top:1px solid rgba(255,255,255,.15)}
+.sn{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid #4FB6D6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;background:rgba(79,182,214,.12)}
+.steps b{display:block;font-size:19px;margin-bottom:2px}
+.steps li span:not(.sn){display:block;color:rgba(255,255,255,.82);line-height:1.5}
+.steps a{display:inline-block;margin-top:6px;color:#F2A93B;font-weight:700}
+[hidden]{display:none!important}
 .k-fit{background:#C9563C;color:#fff}
 .stagebar{display:grid;grid-template-columns:2fr 4fr 2fr 3fr;list-style:none;padding:0;margin:0 0 12px;gap:4px;font-size:14px;font-weight:700;color:#fff;text-align:center}
 .stagebar li{padding:6px 4px;border-radius:8px}
@@ -485,6 +496,14 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:spac
   </div>
 </section>
 
+<section class="band join" id="join" aria-labelledby="joinT">
+  <div class="wrap">
+    <h2 id="joinT">איך מצטרפים</h2>
+    <p class="lead">שישה צעדים, מהפנייה הראשונה ועד שיוצאים לדרך.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
 <section class="band" id="faq" aria-labelledby="faqT">
   <div class="wrap" style="max-width:900px">
     <h2 id="faqT">שאלות נפוצות</h2>
@@ -579,6 +598,14 @@ const SITE = {
     by: "הרב שלמה אזואלוס",
     url: ""
   },
+  steps: [
+    ["פנייה","ממלאים טופס מתעניינים, ואנחנו חוזרים אליכם.","reg"],
+    ["ביקור במכינה","באים לראות את המקום ולהכיר את הצוות והחניכים."],
+    ["ראיון","שיחה אישית, להכיר אחד את השני."],
+    ["הרשמה","נרשמים רשמית למכינה."],
+    ["יום גיבוש","יום משותף עם החבר'ה שמצטרפים איתך."],
+    ["תחילת שנה","באוגוסט יוצאים לדרך."]
+  ],
   team: [["הרב שלמה אזואלוס","רב המכינה ומקים המכינה","הקים את המכינה לפני 24 שנה.","rav"],["אלון בניהו","ראש המכינה","בוגר מחזור ח' של המכינה. שירת בנצח יהודה בתפקידי פיקוד וקצונה.","alon2"]],
   staff: [["עוז אביעד","רכז","","oz"],["שילה קליין","מוביל קבוצה","","shilo"],["דוד בלו","מדריך","","david"],["מתן שנוייס","עו\"ס המכינה","","matan"]],
   teamRoles: "",
@@ -653,6 +680,7 @@ const yearHTML = () => `<ul class="legend" aria-label="מקרא"><li><i class="y
 $('sched').innerHTML = SITE.week[1][1].map(([t,w,k]) => { const key = w === 'מפגש בוקר'; return `<li${key?' class="key"':''}><time>${esc(t)}</time><b>${esc(w)}${key?' <span class="tag">הלב של היום</span>':''}</b></li>`; }).join('');
 { const d = SITE.dvar, has = d.text.trim() !== '';
   $('dvarCard').innerHTML = `<p class="kick">דבר תורה לשבוע${d.parasha?` · פרשת ${esc(d.parasha)}`:''}</p><h2 id="dvarT">${esc(d.title || 'דבר התורה של הרב')}</h2>${d.video ? (location.hostname.endsWith('github.io') || /maskyot/.test(location.hostname) ? `<div class="dvid dframe"><iframe src="https://www.youtube-nocookie.com/embed/${esc(d.video)}" title="${esc(d.by)}: פרשת ${esc(d.parasha)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : `<a class="dvid" href="https://youtu.be/${esc(d.video)}" target="_blank" rel="noopener" aria-label="לצפייה בדבר התורה ביוטיוב: פרשת ${esc(d.parasha)}"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="vt">פרשת ${esc(d.parasha)}</span><span class="vs">לצפייה ביוטיוב</span></a>`) : ''}${has ? d.text.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('') : (d.video ? '' : '<p class="ph">[טיוטה: כאן ייכנס דבר התורה של השבוע]</p>')}<p class="by">${esc(d.by)}</p>${d.url?`<a class="btn ghost" href="${esc(d.url)}" target="_blank" rel="noopener">לקריאה המלאה</a>`:''}`; }
+$('steps').innerHTML = SITE.steps.map(([h,p,l],i) => `<li><span class="sn" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><b>${esc(h)}</b><span>${esc(p)}</span>${l==='reg'?`<a href="${esc(SITE.regUrl)}" target="_blank" rel="noopener">לטופס המתעניינים ←</a>`:''}</div></li>`).join('');
 $('life').innerHTML = SITE.life.map(([h,p,i,im]) => `<div class="card pcard">${im ? `<img src="img/${esc(im)}.jpg" alt="${esc(h)}" loading="lazy">` : `<div class="pph" aria-hidden="true">${ico(i)}</div>`}<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
 
 $('quotes').innerHTML = SITE.quotes.map(q => `<blockquote><p>״${esc(q)}״</p></blockquote>`).join('');
