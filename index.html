@@ -184,6 +184,12 @@ details .wday{background:var(--bg);border:1px solid var(--line)}
 .plogos{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px}
 .plogos li{background:#fff;border-radius:12px;padding:8px 14px;display:flex;align-items:center}
 .plogos img{height:44px;width:auto;display:block}
+.armybg{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:clamp(22px,3.5vw,40px);color:#fff;background:#0F2B52}
+.armybg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(15,43,82,.72),rgba(15,43,82,.38))}
+.armybg .bgvid{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;z-index:-2;filter:blur(6px) saturate(1.1);transform:scale(1.05)}
+.armybg .armyfeat{color:#14223b}.armybg .armyfeat li{background:rgba(255,255,255,.95)}
+.armybg h3{color:#fff}.armybg .armylead{color:rgba(255,255,255,.9)}
+@media(prefers-reduced-motion:reduce){.armybg .bgvid{display:none}}
 .k-fit{background:#C9563C;color:#fff}
 .stagebar{display:grid;grid-template-columns:2fr 4fr 2fr 3fr;list-style:none;padding:0;margin:0 0 12px;gap:4px;font-size:14px;font-weight:700;color:#fff;text-align:center}
 .stagebar li{padding:6px 4px;border-radius:8px}
@@ -436,7 +442,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:spac
     <h3 style="margin-top:44px">החיים במכינה</h3>
     <div class="life" id="life"></div>
     
-    <div class="armyrow">
+    <div class="armyrow armybg">
+      <video class="bgvid" src="vid/bg-army.mp4" poster="vid/bg-army.jpg" muted loop autoplay playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <div>
         <h3>הכנה לצבא</h3>
         <p class="armylead">שנה שלמה של הכנה, בגוף, בראש ובלב. בונים יחד את הדרך לשירות משמעותי.</p>
