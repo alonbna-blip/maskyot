@@ -54,7 +54,7 @@ li.absent .reason{display:block}
 .linkbtn{border:0;background:none;color:var(--sky);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
 .types label.lt{flex-wrap:wrap}.types label.lt small{width:100%;margin-inline-start:30px;font-weight:700;color:var(--muted)}.types label.lt small.late{color:#B5651D}.types label.lt small.open{color:var(--sky)}
 .opn{color:var(--sky);font-weight:700}
-.types label.dis{opacity:.55;cursor:not-allowed;background:#f3f6f8;flex-wrap:wrap}.types label.dis small{width:100%;margin-inline-start:30px;color:var(--ok);font-weight:700}
+.types label.dis{opacity:.55;cursor:not-allowed;background:#f3f6f8;flex-wrap:wrap}.types label.dis small{width:100%;margin-inline-start:30px;color:var(--ok);font-weight:700}.types label.soon small{color:var(--muted)}
 .types label:has(input:checked){border-color:var(--sky);background:#E6F3F8}
 .panel{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(15,40,70,.07);margin-bottom:20px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
@@ -114,7 +114,7 @@ const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const $ = id => document.getElementById(id);
 const iso = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
 const heb = s => s ? s.split('-').reverse().slice(0,2).join('.') : '';
-const today = new Date(), now = iso(today);
+const today = new Date(); let now = iso(today);
 const yStart = today.getMonth() >= 7 ? today.getFullYear() : today.getFullYear() - 1; // שנת מכינה מתחילה באוגוסט
 const full = md => (+md.slice(0,2) >= 8 ? yStart : yStart + 1) + '-' + md;
 const mon = md => MON[+md.slice(0,2)-1];
@@ -133,16 +133,17 @@ const api = async (body) => {
 const load = async () => {
   $('pinErr').textContent = '';
   try { const j = await api(); if (!j.ok) { $('pinErr').textContent = 'הקוד לא נכון'; $('gate').hidden = false; $('app').hidden = true; return; }
-    S = {att:[], ...j}; store.set('staffPin', pin); $('gate').hidden = true; $('app').hidden = false; $('adm').hidden = !j.admin; if (S.staff.indexOf(me) < 0) me = ''; render();
+    S = {att:[], ...j}; if (S.today) now = S.today; store.set('staffPin', pin); $('gate').hidden = true; $('app').hidden = false; $('adm').hidden = !j.admin; if (S.staff.indexOf(me) < 0) me = ''; render();
   } catch(_) { $('pinErr').textContent = 'אין חיבור. נסו שוב בעוד רגע.'; }
 };
 const send = async (body, okMsg) => {
   $('screen').classList.add('busy');
   try { const j = await api(body); $('screen').classList.remove('busy');
-    if (!j.ok) { alertBox(j.error === 'dup' ? 'השיחה הזו כבר דווחה.' : 'לא נשמר. נסו שוב.'); return; }
+    if (!j.ok) { alertBox(ERR[j.error] || 'לא נשמר. נסו שוב.'); return; }
     S = {att:[], ...j}; view = 'done'; msg = okMsg; render();
   } catch(_) { $('screen').classList.remove('busy'); alertBox('אין חיבור. הדיווח לא נשמר, נסו שוב.'); }
 };
+const ERR = {dup:'השיחה הזו כבר דווחה לחניך הזה.', early:'השיחה הזו עוד לא נפתחה. אפשר לדווח עליה רק מתחילת המועד שלה.', future:'אי אפשר לדווח על תאריך עתידי.', date:'התאריך לא תקין.'};
 const alertBox = t => { const p = document.createElement('p'); p.className = 'err'; p.setAttribute('role','alert'); p.textContent = t; $('screen').prepend(p); };
 const render = () => {
   $('homeBtn').hidden = view === 'home';
@@ -153,12 +154,13 @@ const render = () => {
     <button type="button" class="bigbtn b2" data-go="talk" ${me?'':'disabled'}><span aria-hidden="true">💬</span><div><b>שיחה שבוצעה</b><small>רק "בוצע", בלי תוכן</small></div></button></div>
     <p class="hint">${me?`שלום ${esc(me)} 👋 מה מדווחים?`:'בחרו את השם שלכם. הטלפון יזכור אותו בפעם הבאה.'}</p>`;
   } else if (view === 'att') {
-    sc.innerHTML = S.kids.length ? `<p class="lbl">ערב ${heb(now)} · כולם מסומנים כנוכחים</p><p class="hint" style="margin-top:0">לחצו רק על מי שחסר.</p><ul class="list">${S.kids.map((k,i) => `<li class="${absent[k]!==undefined?'absent':''}"><b>${esc(k)}</b><select class="reason" data-r="${i}" aria-label="סיבה"><option>בבית</option><option>מחלה</option><option>באישור</option><option>לא ידוע</option></select><button type="button" class="st ${absent[k]!==undefined?'out':'in'}" data-t="${i}">${absent[k]!==undefined?'חסר':'נמצא ✓'}</button></li>`).join('')}</ul><button type="button" class="send" id="sendAtt">שליחת הדוח</button>` : '<p class="hint">רשימת החניכים עוד ריקה. אלון ימלא אותה בגיליון.</p>';
+    const AT = S.attToday && S.attToday.d === now ? S.attToday : null;
+    sc.innerHTML = S.kids.length ? `${AT ? `<p class="note" style="margin:0 0 8px">✓ הערב כבר דווח ע"י ${esc(AT.s)} ב-${esc(AT.at)}. אפשר לתקן (מי יצא או הגיע) ולשלוח עדכון. העדכון מחליף את הדוח הקודם.</p>` : ''}<p class="lbl">ערב ${heb(now)} · ${AT ? 'הדוח שנשלח' : 'כולם מסומנים כנוכחים'}</p><p class="hint" style="margin-top:0">לחצו רק על מי שחסר.</p><ul class="list">${S.kids.map((k,i) => `<li class="${absent[k]!==undefined?'absent':''}"><b>${esc(k)}</b><select class="reason" data-r="${i}" aria-label="סיבה"><option>בבית</option><option>מחלה</option><option>באישור</option><option>לא ידוע</option></select><button type="button" class="st ${absent[k]!==undefined?'out':'in'}" data-t="${i}">${absent[k]!==undefined?'חסר':'נמצא ✓'}</button></li>`).join('')}</ul><button type="button" class="send" id="sendAtt">${AT ? 'עדכון הדוח' : 'שליחת הדוח'}</button>` : '<p class="hint">רשימת החניכים עוד ריקה. אלון ימלא אותה בגיליון.</p>';
     sc.querySelectorAll('.reason').forEach(s => { const k = S.kids[+s.dataset.r]; if (absent[k]) s.value = absent[k]; });
   } else if (view === 'talk') {
     if (!kid) { sc.innerHTML = `<p class="lbl">1. עם מי הייתה השיחה?</p><div class="kids">${S.kids.map((k,i) => { const n = TALKS.filter((_,t) => doneOf(k,t)).length, late = TALKS.some((_,t) => stateOf(t)==='late' && !doneOf(k,t)); return `<button type="button" class="kidbtn" data-kid="${i}"><b>${esc(k)}</b><small>${n}/${TALKS.length} שיחות${REP.map(([,nm,,sh]) => repOf(k,nm).length ? ` · ${repOf(k,nm).length} ${sh}` : '').join('')}${late?' · <span style="color:#B5651D;font-weight:700">⏰ באיחור</span>':''}</small><span class="dots" aria-hidden="true">${TALKS.map((_,t) => `<i class="${doneOf(k,t)?'on':''}"></i>`).join('')}</span></button>`; }).join('')}</div>`; }
-    else { const first = TALKS.findIndex((_,t) => !doneOf(kid,t));
-      sc.innerHTML = `<p class="lbl">${esc(kid)} · <button type="button" class="linkbtn" data-kid="-1">החלפת חניך</button></p><p class="lbl">2. איזו שיחה עשית?</p><div class="types">${TALKS.map(([,n,a,b],i) => { const d = doneOf(kid,i); const st = stateOf(i); return d ? `<label class="dis"><input type="radio" name="tt" disabled>${esc(n)}<small>✓ בוצעה ${heb(d.d)} · ${esc(d.s)}</small></label>` : `<label class="lt"><input type="radio" name="tt" value="${i}" ${i===first?'checked':''}>${esc(n)}<small class="${st}">${st==='late' ? `⏰ באיחור (היה עד סוף ${mon(b)}), עוד אפשר להשלים` : st==='open' ? `פתוח עכשיו · עד סוף ${mon(b)}` : `בין ${mon(a)} ל${mon(b)}`}</small></label>`; }).join('')}${REP.map(([v,nm,ic],ri) => { const L = repOf(kid,nm); return `<label class="lt inf"><input type="radio" name="tt" value="${v}" ${first<0&&ri===0?'checked':''}>${ic} ${esc(nm)}<small class="open">אפשר כמה שרוצים · עד עכשיו ${L.length}${L[0]?` · אחרונה ${heb(L[0].d)}`:''}</small></label>`; }).join('')}</div>
+    else { const first = TALKS.findIndex((_,t) => !doneOf(kid,t) && stateOf(t) !== 'soon');
+      sc.innerHTML = `<p class="lbl">${esc(kid)} · <button type="button" class="linkbtn" data-kid="-1">החלפת חניך</button></p><p class="lbl">2. איזו שיחה עשית?</p><div class="types">${TALKS.map(([,n,a,b],i) => { const d = doneOf(kid,i); const st = stateOf(i); return d ? `<label class="dis"><input type="radio" name="tt" disabled>${esc(n)}<small>✓ בוצעה ${heb(d.d)} · ${esc(d.s)}</small></label>` : st === 'soon' ? `<label class="dis soon"><input type="radio" name="tt" disabled>${esc(n)}<small>🔒 נפתח ב${mon(a)}</small></label>` : `<label class="lt"><input type="radio" name="tt" value="${i}" ${i===first?'checked':''}>${esc(n)}<small class="${st}">${st==='late' ? `⏰ באיחור (היה עד סוף ${mon(b)}), עוד אפשר להשלים` : st==='open' ? `פתוח עכשיו · עד סוף ${mon(b)}` : ''}</small></label>`; }).join('')}${REP.map(([v,nm,ic],ri) => { const L = repOf(kid,nm); return `<label class="lt inf"><input type="radio" name="tt" value="${v}" ${first<0&&ri===0?'checked':''}>${ic} ${esc(nm)}<small class="open">אפשר כמה שרוצים · עד עכשיו ${L.length}${L[0]?` · אחרונה ${heb(L[0].d)}`:''}</small></label>`; }).join('')}</div>
       <p class="lbl">3. מתי?</p><input type="date" id="td" value="${now}" max="${now}"><button type="button" class="send" id="sendTalk">דיווח: השיחה בוצעה</button>`; }
   } else {
     sc.innerHTML = `<div class="done"><span aria-hidden="true">✅</span><b>נשמר, תודה ${esc(me)}!</b><p class="hint">${esc(msg)}</p><button type="button" class="send" data-go="home">דיווח נוסף</button></div>`;
@@ -178,10 +180,10 @@ $('screen').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.me) { me = b.dataset.me; store.set('staffMe', me); render(); return; }
   if (b.dataset.kid !== undefined) { kid = b.dataset.kid === '-1' ? '' : S.kids[+b.dataset.kid]; render(); return; }
-  if (b.dataset.go) { view = b.dataset.go; absent = {}; kid = ''; render(); return; }
+  if (b.dataset.go) { view = b.dataset.go; absent = {}; kid = ''; if (view === 'att' && S.attToday && S.attToday.d === now) S.attToday.absent.forEach(x => { if (S.kids.indexOf(x.k) >= 0) absent[x.k] = x.why || 'בבית'; }); render(); return; }
   if (b.dataset.t !== undefined) { const k = S.kids[+b.dataset.t]; if (absent[k] !== undefined) delete absent[k]; else absent[k] = 'בבית'; render(); return; }
-  if (b.id === 'sendAtt') { send({type:'att', me, date: now, list: S.kids.map(k => ({k, in: absent[k] === undefined, why: absent[k] || ''}))}, `דוח נוכחות · ${Object.keys(absent).length} חסרים`); return; }
-  if (b.id === 'sendTalk') { const v = document.querySelector('input[name=tt]:checked').value, r = REP.find(x => x[0] === v), name = r ? r[1] : TALKS[+v][1]; send({type:'talk', me, kid, talk: name, date: $('td').value || now}, `${name} · ${kid}`); kid = ''; return; }
+  if (b.id === 'sendAtt') { send({type:'att', me, date: now, list: S.kids.map(k => ({k, in: absent[k] === undefined, why: absent[k] || ''}))}, `${S.attToday && S.attToday.d === now ? 'הדוח עודכן' : 'דוח נוכחות'} · ${Object.keys(absent).length} חסרים`); return; }
+  if (b.id === 'sendTalk') { const v = document.querySelector('input[name=tt]:checked').value, r = REP.find(x => x[0] === v), name = r ? r[1] : TALKS[+v][1], dd = $('td').value || now; if (dd > now) { alertBox(ERR.future); return; } if (!r && dd < full(TALKS[+v][2])) { alertBox(`תאריך השיחה לפני שהיא נפתחה (${heb(full(TALKS[+v][2]))}).`); return; } send({type:'talk', me, kid, talk: name, date: dd}, `${name} · ${kid}`); kid = ''; return; }
 });
 $('screen').addEventListener('change', e => { if (e.target.dataset.r !== undefined) absent[S.kids[+e.target.dataset.r]] = e.target.value; });
 $('talkTable').addEventListener('click', e => { const b = e.target.closest('.infbtn'); if (!b) return; if (openKid === b.dataset.open && openRep === b.dataset.rep) openKid = ''; else { openKid = b.dataset.open; openRep = b.dataset.rep; } renderOwner(); });
