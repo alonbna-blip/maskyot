@@ -107,7 +107,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </div>
 <script>
 {
-const API = 'https://script.google.com/macros/s/AKfycbzfaLwx6UHg7NN9D-_0dDTcHeem8zC2i7jzs-5TS3GSD9w5y6rQxzPEhZ9u7Hqtce3_/exec';
+const API = 'https://script.google.com/macros/s/AKfycbzB78r6NxtqZrpsAAtJiilsg1IWpx39wegEVHzZEKF8yaa00we0HPevCZWeVAQF5cGL/exec';
 let TALKS = [['פתיחה','שיחת פתיחה','08-01','09-30'],['יעדים','שיחת יעדים','10-01','12-31'],['לו"ז','בניית לו"ז','10-01','01-31'],['חתך','שיחת חתך','11-01','02-28'],['סיכום','שיחת סיכום','04-01','06-30']];
 const SHORT = {'שיחת פתיחה':'פתיחה','שיחת יעדים':'יעדים','בניית לו"ז':'לו"ז','שיחת חתך':'חתך','שיחת סיכום':'סיכום'};
 const setFixed = () => { if (Array.isArray(S.fixed) && S.fixed.length) TALKS = S.fixed.map(([n,a,b]) => [SHORT[n] || n.replace(/^שיחת /,''), n, a, b]); };
