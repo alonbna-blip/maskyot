@@ -108,7 +108,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <script>
 {
 const API = 'https://script.google.com/macros/s/AKfycbzfaLwx6UHg7NN9D-_0dDTcHeem8zC2i7jzs-5TS3GSD9w5y6rQxzPEhZ9u7Hqtce3_/exec';
-const TALKS = [['פתיחה','שיחת פתיחה','08-01','09-30'],['יעדים','שיחת יעדים','10-01','12-31'],['לו"ז','בניית לו"ז','10-01','01-31'],['חתך','שיחת חתך','11-01','02-28'],['סיכום','שיחת סיכום','04-01','06-30']];
+let TALKS = [['פתיחה','שיחת פתיחה','08-01','09-30'],['יעדים','שיחת יעדים','10-01','12-31'],['לו"ז','בניית לו"ז','10-01','01-31'],['חתך','שיחת חתך','11-01','02-28'],['סיכום','שיחת סיכום','04-01','06-30']];
+const SHORT = {'שיחת פתיחה':'פתיחה','שיחת יעדים':'יעדים','בניית לו"ז':'לו"ז','שיחת חתך':'חתך','שיחת סיכום':'סיכום'};
+const setFixed = () => { if (Array.isArray(S.fixed) && S.fixed.length) TALKS = S.fixed.map(([n,a,b]) => [SHORT[n] || n.replace(/^שיחת /,''), n, a, b]); };
 const MON = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
@@ -133,14 +135,14 @@ const api = async (body) => {
 const load = async () => {
   $('pinErr').textContent = '';
   try { const j = await api(); if (!j.ok) { $('pinErr').textContent = 'הקוד לא נכון'; $('gate').hidden = false; $('app').hidden = true; return; }
-    S = {att:[], ...j}; if (S.today) now = S.today; store.set('staffPin', pin); $('gate').hidden = true; $('app').hidden = false; $('adm').hidden = !j.admin; if (S.staff.indexOf(me) < 0) me = ''; render();
+    S = {att:[], ...j}; if (S.today) now = S.today; setFixed(); store.set('staffPin', pin); $('gate').hidden = true; $('app').hidden = false; $('adm').hidden = !j.admin; if (S.staff.indexOf(me) < 0) me = ''; render();
   } catch(_) { $('pinErr').textContent = 'אין חיבור. נסו שוב בעוד רגע.'; }
 };
 const send = async (body, okMsg) => {
   $('screen').classList.add('busy');
   try { const j = await api(body); $('screen').classList.remove('busy');
     if (!j.ok) { alertBox(ERR[j.error] || 'לא נשמר. נסו שוב.'); return; }
-    S = {att:[], ...j}; view = 'done'; msg = okMsg; render();
+    S = {att:[], ...j}; setFixed(); view = 'done'; msg = okMsg; render();
   } catch(_) { $('screen').classList.remove('busy'); alertBox('אין חיבור. הדיווח לא נשמר, נסו שוב.'); }
 };
 const ERR = {dup:'השיחה הזו כבר דווחה לחניך הזה.', early:'השיחה הזו עוד לא נפתחה. אפשר לדווח עליה רק מתחילת המועד שלה.', future:'אי אפשר לדווח על תאריך עתידי.', date:'התאריך לא תקין.'};
