@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>הרשמה – מכינת משכיות</title>
+</head>
+<body style="font-family:Arial,sans-serif;text-align:center;padding:48px;color:#1f3a5f">
+<p>מעביר לעמוד ההרשמה של מכינת משכיות…</p>
+<script>
+// קישור קצר להרשמה: maskyot.org/r#קוד  ->  עמוד ההרשמה האישי
+var code = (location.hash || '').replace('#', '');
+if (!code) { var m = location.search.match(/[?&]c=([^&]+)/); code = m ? m[1] : ''; }
+code = code.replace(/[^0-9a-fA-F-]/g, '');
+var page = 'https://script.google.com/macros/s/AKfycbxRct8Fns8p-J6KZKfB3hI_LHwwphLcTNkoHbkCuypaMFyU66FKy5R-S2GrVycIrtGA/exec';
+location.replace(code ? page + '?t=' + code : 'https://maskyot.org/');
+</script>
+</body>
+</html>
