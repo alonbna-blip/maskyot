@@ -44,14 +44,16 @@ h3{font-size:21px;font-weight:700}
 .btn.ghost{border-color:currentColor}
 /* header */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:18px;padding:8px clamp(16px,5vw,48px);max-width:1340px;margin:0 auto}
 .bar img{height:52px;width:auto;background:#fff;border-radius:10px;padding:3px}
-nav ul{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:0;padding:0}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 16px;}
+@media(min-width:1301px){nav ul{gap:4px 10px}nav a{font-size:15.5px}}
+nav ul{list-style:none;margin:0;padding:0}
 nav a{text-decoration:none;font-weight:500;padding:10px 2px;display:inline-block;white-space:nowrap}
 nav a:hover{color:var(--sky)}
 .bar .btn{margin-inline-start:auto;min-height:44px;padding:8px 20px;font-size:16px}
 .menu{display:none;margin-inline-start:auto;min-height:44px;min-width:44px;border-radius:10px;border:2px solid var(--line);background:none;color:inherit;font:inherit;font-weight:700}
-@media(max-width:1180px){.menu{display:block}nav{display:none;width:100%}nav.open{display:block}.bar{flex-wrap:wrap}.bar .btn{display:none}nav ul{flex-direction:column}}
+@media(max-width:1300px){.menu{display:block}nav{display:none;width:100%}nav.open{display:block}.bar{flex-wrap:wrap}.bar .btn{display:none}nav ul{flex-direction:column}}
 /* hero */
 .hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;background:#0c1a33}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -331,6 +333,18 @@ blockquote footer{color:var(--muted);font-size:15px}
 .pvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .plink{display:flex;align-items:center;justify-content:center}.plink .pl{width:70px;height:70px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}.plink svg{width:32px;height:32px;fill:#0F2B52;margin-inline-start:5px}
 .post.pin{box-shadow:0 0 0 3px #F2A93B}
+.rav{background:#FFFDF6}
+.ravgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,28px)}
+@media(max-width:760px){.ravgrid{grid-template-columns:minmax(0,1fr)}}
+.ravcard{background:#fff;border:1px solid #E9DFC4;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(15,40,70,.06)}
+.ravcard .rvid{position:relative;display:block;aspect-ratio:16/9;background:radial-gradient(circle at 50% 40%,#1590B0,#0F2B52 75%)}
+.ravcard .rvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ravcard .rvid .pl{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.ravcard .rvid .pl svg{width:30px;height:30px;fill:#0F2B52;margin-inline-start:4px}
+.ravcard .pb{padding:16px 20px 20px}
+.ravcard .cat{color:#0F6F8C;font-weight:700;font-size:15px;margin:0 0 4px}
+.ravcard h3{margin:0}
+.ravcard .chlink{display:inline-block;margin-top:10px;font-weight:700;color:#0F6F8C;font-size:15px}
 .rotdots{grid-column:1/-1;display:flex;justify-content:center;gap:6px}.rotdots i{width:8px;height:8px;border-radius:50%;background:#c4d6e4}.rotdots i.on{background:#0F6F8C;width:20px;border-radius:4px}
 .post{transition:opacity .35s ease,transform .35s ease}.post.fadeout{opacity:0;transform:translateY(8px)}.post.fadein{animation:fin .4s ease}
 @keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -417,6 +431,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:spac
         <li><a href="#gallery">גלריה</a></li>
         <li><a href="#team">הצוות</a></li>
         <li><a href="#news">מה חדש</a></li>
+        <li><a href="#rav">שיעורים של הרב שלמה</a></li>
         <li><a href="#faq">שאלות</a></li>
         <li><a href="#register">הרשמה</a></li>
         <li><a href="#contactBox">צור קשר</a></li>
@@ -553,6 +568,14 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:spac
   </div>
 </section>
 
+<section class="band rav" id="rav" aria-labelledby="ravT">
+  <div class="wrap">
+    <h2 id="ravT">שיעורים של הרב שלמה</h2>
+    <p class="lead">הרב שלמה אזואלוס, רב המכינה: דבר תורה קצר על פרשת השבוע, ושיעור שבועי מלא.</p>
+    <div class="ravgrid" id="ravList"></div>
+  </div>
+</section>
+
 <section class="band join" id="join" aria-labelledby="joinT">
   <div class="wrap">
     <h2 id="joinT">איך מצטרפים</h2>
@@ -666,6 +689,8 @@ const SITE = {
     by: "הרב שלמה אזואלוס",
     url: ""
   },
+  lesson: { video: "TK7TGkfXGn4", title: "השיעור השבועי" },
+  ravChannels: { dvar: "https://www.youtube.com/channel/UCiiiNBErEd4EFJPWUb0h3oQ", lesson: "https://www.youtube.com/@Hrav_shlomoazoelos" },
   steps: [
     ["פנייה","ממלאים טופס מתעניינים, ואנחנו חוזרים אליכם.","reg"],
     ["ביקור במכינה","באים לראות את המקום ולהכיר את הצוות והחניכים."],
@@ -756,6 +781,8 @@ const dvarPost = () => { const d = SITE.dvar; if (!d.video) return '';
   const embed = location.hostname.endsWith('github.io') || /maskyot/.test(location.hostname);
   const media = embed ? `<div class="pvid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(d.video)}" title="${esc(d.by)}: פרשת ${esc(d.parasha)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : `<a class="pvid plink" href="https://youtu.be/${esc(d.video)}" target="_blank" rel="noopener" aria-label="לצפייה ביוטיוב: פרשת ${esc(d.parasha)}"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>`;
   return `<article class="post pin">${media}<div class="pb"><p class="meta"><span class="cat">דבר תורה לשבוע</span>${d.parasha?` · <span>פרשת ${esc(d.parasha)}</span>`:''}</p><h3>${esc(d.title || 'דבר התורה של הרב')}</h3><p>${esc(d.by)}</p></div></article>`; };
+const ravVid = (id, label) => (location.hostname.endsWith('github.io') || /maskyot/.test(location.hostname)) ? `<div class="rvid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}" title="${esc(label)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>` : `<a class="rvid" href="https://youtu.be/${esc(id)}" target="_blank" rel="noopener" aria-label="לצפייה ביוטיוב: ${esc(label)}"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>`;
+$('ravList').innerHTML = [SITE.dvar.video ? `<article class="ravcard">${ravVid(SITE.dvar.video, 'פרשת השבוע: ' + (SITE.dvar.parasha ? 'פרשת ' + SITE.dvar.parasha : ''))}<div class="pb"><p class="cat">פרשת השבוע</p><h3>${SITE.dvar.parasha ? 'פרשת ' + esc(SITE.dvar.parasha) : 'דבר תורה לשבוע'}</h3>${SITE.ravChannels.dvar?`<a class="chlink" href="${esc(SITE.ravChannels.dvar)}" target="_blank" rel="noopener">לכל השיעורים על הפרשה בערוץ היוטיוב ←</a>`:''}</div></article>` : '', SITE.lesson.video ? `<article class="ravcard">${ravVid(SITE.lesson.video, SITE.lesson.title)}<div class="pb"><p class="cat">שיעור ארוך</p><h3>${esc(SITE.lesson.title)}</h3>${SITE.ravChannels.lesson?`<a class="chlink" href="${esc(SITE.ravChannels.lesson)}" target="_blank" rel="noopener">לכל השיעורים בערוץ היוטיוב של הרב ←</a>`:''}</div></article>` : ''].join('');
 $('steps').innerHTML = SITE.steps.map(([h,p,l],i) => `<li><span class="sn" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><b>${esc(h)}</b><span>${esc(p)}</span>${l==='reg'?`<a href="${esc(SITE.regUrl)}" target="_blank" rel="noopener">לטופס המתעניינים ←</a>`:''}</div></li>`).join('');
 $('life').innerHTML = SITE.life.map(([h,p,i,im]) => `<div class="card pcard">${im ? `<img src="img/${esc(im)}.jpg" alt="${esc(h)}" loading="lazy">` : `<div class="pph" aria-hidden="true">${ico(i)}</div>`}<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></div>`).join('');
 
@@ -781,7 +808,7 @@ const renderNews = () => {
     const href = n.link === 'reg' ? SITE.regUrl : n.link;
     return `<article class="post${media?'':' nomedia'}">${media}<div class="pb"><p class="meta"><span class="cat">${esc(catName(n.cat))}</span>${n.date?` · <span>${esc(n.date)}</span>`:''}</p><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${n.link==='reg'?'להרשמה':'לפרטים'}</a>`:''}</div></article>`;
   };
-  const pin = newsCat === 'all' ? dvarPost() : '';
+  const pin = '';
   const rotating = pin && newsShown <= 2 && list.length > 1;
   const shown = pin ? (rotating ? [list[newsRot % list.length]] : list.slice(0, newsShown)) : list.slice(0, newsShown);
   $('newsList').innerHTML = pin + shown.map(card).join('') + (rotating ? `<div class="rotdots" aria-hidden="true">${list.map((x,i) => `<i${i === newsRot % list.length ? ' class="on"' : ''}></i>`).join('')}</div>` : '');
